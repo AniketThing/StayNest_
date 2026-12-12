@@ -1,0 +1,283 @@
+<% layout("/layouts/boilerplate") %>
+
+    <% const fallbackHomeImage="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" ; const
+        getSafeHomeImage=(listing)=> {
+        const raw = listing && listing.image && listing.image.url ? String(listing.image.url).trim() : "";
+        if (!raw) return fallbackHomeImage;
+        if (raw.startsWith("/") || /^https?:\/\//i.test(raw)) return raw;
+        return `https://${raw}`;
+        };
+
+        const stays = Array.isArray(typeof allListings !== "undefined" ? allListings : null) ? allListings : [];
+        const activeCat = typeof selectedCategory !== "undefined" && selectedCategory ? selectedCategory : "";
+        const activeSearch = typeof searchQuery !== "undefined" && searchQuery ? searchQuery : "";
+
+        const categories = [
+        { name: "Trending", icon: "fa-fire" },
+        { name: "Rooms", icon: "fa-bed" },
+        { name: "Iconic Cities", icon: "fa-mountain-city" },
+        { name: "Mountains", icon: "fa-mountain" },
+        { name: "Beachfront", icon: "fa-umbrella-beach" },
+        { name: "Amazing Pools", icon: "fa-person-swimming" },
+        { name: "Farms", icon: "fa-cow" },
+        { name: "Camping", icon: "fa-campground" },
+        { name: "Castles", icon: "fa-chess-rook" },
+        { name: "Arctic", icon: "fa-snowflake" },
+        { name: "Domes", icon: "fa-igloo" },
+        { name: "Boats", icon: "fa-sailboat" }
+        ];
+        const catIcon = Object.fromEntries(categories.map((c) => [c.name, c.icon]));
+
+        // URLs for removing one filter chip while keeping the other
+        const urlNoCat = activeSearch ? "/?search=" + encodeURIComponent(activeSearch) : "/";
+        const urlNoSearch = activeCat ? "/?category=" + encodeURIComponent(activeCat) : "/";
+        const filtered = Boolean(activeSearch || activeCat);
+        %>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet" />
+        <link rel="stylesheet" href="/css/home.css" />
+
+        <div class="hm">
+
+            <!-- ================= HERO + SEARCH ================= -->
+            <header class="hm-hero">
+                <div class="container">
+                    <span class="hm-eyebrow"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i>StayNest</span>
+                    <h1>Find a stay that feels <span>like home.</span></h1>
+                    <p>Discover handpicked homes, villas and getaways across destinations, with honest reviews from real
+                        guests.</p>
+                </div>
+            </header>
+
+            <section class="hm-search-wrap">
+                <div class="container">
+                    <form action="/" method="GET" class="hm-search" role="search">
+                        <% if (activeCat) { %><input type="hidden" name="category" value="<%= activeCat %>" />
+                            <% } %>
+
+                                <div class="hm-seg hm-seg-where">
+                                    <label for="hmWhere" class="hm-lab">Where</label>
+                                    <input type="text" id="hmWhere" name="search" value="<%= activeSearch %>"
+                                        class="hm-in" placeholder="Search destinations" autocomplete="off" />
+                                </div>
+
+                                <div class="hm-seg d-none d-md-flex">
+                                    <label for="hmCheckIn" class="hm-lab">Check in</label>
+                                    <input type="date" id="hmCheckIn" class="hm-in" />
+                                </div>
+
+                                <div class="hm-seg d-none d-md-flex">
+                                    <label for="hmCheckOut" class="hm-lab">Check out</label>
+                                    <input type="date" id="hmCheckOut" class="hm-in" />
+                                </div>
+
+                                <div class="hm-seg hm-seg-last">
+                                    <div class="d-none d-sm-block">
+                                        <label for="hmGuests" class="hm-lab">Who</label>
+                                        <select id="hmGuests" class="hm-in">
+                                            <option value="1">1 guest</option>
+                                            <option value="2" selected>2 guests</option>
+                                            <option value="4">4 guests</option>
+                                            <option value="6">6+ guests</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="hm-go" aria-label="Search stays"><i
+                                            class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                                </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ================= CATEGORY BAR + TAX TOGGLE ================= -->
+            <section class="hm-cats">
+                <div class="container hm-cats-inner">
+                    <nav class="hm-cat-scroll" aria-label="Stay categories">
+                        <a href="/<%= activeSearch ? '?search=' + encodeURIComponent(activeSearch) : '' %>"
+                            class="hm-cat <%= !activeCat ? 'active' : '' %>" <%- !activeCat ? 'aria-current="page"' : ''
+                            %>>
+                            <i class="fa-solid fa-border-all" aria-hidden="true"></i>All Stays
+                        </a>
+                        <% categories.forEach((cat)=> { %>
+                            <a href="/?category=<%= encodeURIComponent(cat.name) %><%= activeSearch ? '&search=' + encodeURIComponent(activeSearch) : '' %>"
+                                class="hm-cat <%= activeCat === cat.name ? 'active' : '' %>" <%- activeCat===cat.name
+                                ? 'aria-current="page"' : '' %>>
+                                <i class="fa-solid <%= cat.icon %>" aria-hidden="true"></i>
+                                <%= cat.name %>
+                            </a>
+                            <% }) %>
+                    </nav>
+
+                    <div class="hm-tax d-none d-lg-flex">
+                        <label class="form-check-label" for="hmTaxSwitch">Display total with taxes</label>
+                        <div class="form-check form-switch m-0 p-0 d-flex">
+                            <input class="form-check-input ms-0" type="checkbox" role="switch" id="hmTaxSwitch" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= STAYS GRID ================= -->
+            <main class="container hm-main">
+
+                <div class="hm-bar">
+                    <% if (filtered) { %>
+                        <h2>
+                            <%= stays.length %>
+                                <%= stays.length===1 ? "stay" : "stays" %> found
+                        </h2>
+                        <div class="hm-chips">
+                            <% if (activeCat) { %>
+                                <span class="hm-chip">
+                                    <%= activeCat %><a href="<%= urlNoCat %>" aria-label="Remove category filter"><i
+                                                class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+                                </span>
+                                <% } %>
+                                    <% if (activeSearch) { %>
+                                        <span class="hm-chip">“<%= activeSearch %>”<a href="<%= urlNoSearch %>"
+                                                    aria-label="Remove search filter"><i class="fa-solid fa-xmark"
+                                                        aria-hidden="true"></i></a></span>
+                                        <% } %>
+                                            <a href="/" class="hm-clear">Clear all</a>
+                        </div>
+                        <% } else { %>
+                            <h2>Popular stays <small>
+                                    <%= stays.length %> available
+                                </small></h2>
+                            <% } %>
+                </div>
+
+                <% if (stays.length> 0) { %>
+                    <div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-1 g-4">
+                        <% stays.forEach((listing)=> {
+                            const basePrice = Number(listing.price || 0);
+                            const taxPrice = Math.round(basePrice * 1.18);
+                            const reviewCount = Array.isArray(listing.reviews) ? listing.reviews.length : 0;
+                            const avg = reviewCount > 0 ? listing.reviews.reduce((s, r) => s + Number(r.rating || 5), 0)
+                            / reviewCount : 0;
+                            const isFav = reviewCount > 0 && avg >= 4.8;
+                            const cat = listing.category || "";
+                            %>
+                            <div class="col">
+                                <article class="hm-card">
+                                    <div class="hm-media">
+                                        <a href="/listings/<%= listing._id %>" tabindex="-1" aria-hidden="true">
+                                            <img src="<%= getSafeHomeImage(listing) %>" alt="<%= listing.title %>"
+                                                class="hm-img" loading="lazy"
+                                                onerror="this.onerror=null;this.src='<%= fallbackHomeImage %>'" />
+                                        </a>
+                                        <% if (isFav) { %><span class="hm-badge"><i class="fa-solid fa-award"
+                                                    aria-hidden="true"></i>Guest favorite</span>
+                                            <% } %>
+                                                <button type="button" class="hm-heart" aria-label="Save to wishlist"
+                                                    aria-pressed="false">
+                                                    <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                                                </button>
+                                    </div>
+
+                                    <a href="/listings/<%= listing._id %>" class="hm-body">
+                                        <div class="hm-top">
+                                            <h3 class="hm-loc">
+                                                <%= listing.location %>, <%= listing.country %>
+                                            </h3>
+                                            <% if (reviewCount> 0) { %>
+                                                <span class="hm-rate"><i class="fa-solid fa-star"
+                                                        aria-hidden="true"></i>
+                                                    <%= avg.toFixed(2) %>
+                                                </span>
+                                                <% } else { %>
+                                                    <span class="hm-rate is-new">New</span>
+                                                    <% } %>
+                                        </div>
+                                        <p class="hm-name">
+                                            <%= listing.title %>
+                                        </p>
+
+                                        <div class="hm-meta">
+                                            <span class="hm-cattag">
+                                                <i class="fa-solid <%= catIcon[cat] || 'fa-house' %>"
+                                                    aria-hidden="true"></i>
+                                                <%= cat || "Entire stay" %>
+                                            </span>
+                                            <p class="hm-price">
+                                                <strong class="hm-amount" data-base="<%= basePrice %>"
+                                                    data-tax="<%= taxPrice %>">₹<%= basePrice.toLocaleString("en-IN") %>
+                                                        </strong>
+                                                <span class="hm-price-label">/ night</span>
+                                            </p>
+                                        </div>
+                                    </a>
+                                </article>
+                            </div>
+                            <% }) %>
+                    </div>
+
+                    <div class="hm-more">
+                        <div>
+                            <h2>Continue exploring amazing stays</h2>
+                            <p>Browse the full collection of listings.</p>
+                        </div>
+                        <a href="/listings" class="hm-btn hm-btn-solid">Show more<i class="fa-solid fa-arrow-right"
+                                aria-hidden="true"></i></a>
+                    </div>
+
+                    <% } else { %>
+                        <div class="hm-empty">
+                            <div class="ico"><i class="fa-solid fa-house-circle-xmark" aria-hidden="true"></i></div>
+                            <h2>No exact matches found</h2>
+                            <p>Try changing or removing some of your filters, or add a new listing.</p>
+                            <div class="hm-actions">
+                                <a href="/" class="hm-btn hm-btn-ghost">Reset filters</a>
+                                <a href="/listings/new" class="hm-btn hm-btn-solid"><i class="fa-solid fa-plus"
+                                        aria-hidden="true"></i>Add your listing</a>
+                            </div>
+                        </div>
+                        <% } %>
+            </main>
+        </div>
+
+        <script>
+            (() => {
+                "use strict";
+
+                // Tax toggle: show nightly price or total with 18% GST
+                const taxSwitch = document.getElementById("hmTaxSwitch");
+                if (taxSwitch) {
+                    taxSwitch.addEventListener("change", () => {
+                        const withTax = taxSwitch.checked;
+                        document.querySelectorAll(".hm-amount").forEach((el) => {
+                            el.textContent = "₹" + Number(withTax ? el.dataset.tax : el.dataset.base).toLocaleString("en-IN");
+                        });
+                        document.querySelectorAll(".hm-price-label").forEach((el) => {
+                            el.textContent = withTax ? "/ night incl. 18% GST" : "/ night";
+                        });
+                    });
+                }
+
+                // Wishlist hearts (visual only, one delegated listener)
+                document.addEventListener("click", (e) => {
+                    const btn = e.target.closest(".hm-heart");
+                    if (!btn) return;
+                    const on = btn.classList.toggle("liked");
+                    btn.setAttribute("aria-pressed", on ? "true" : "false");
+                });
+
+                // Date inputs: no past dates, and check-out can't be before check-in
+                const checkIn = document.getElementById("hmCheckIn");
+                const checkOut = document.getElementById("hmCheckOut");
+                if (checkIn && checkOut) {
+                    const today = new Date().toISOString().split("T")[0];
+                    checkIn.min = checkOut.min = today;
+                    checkIn.addEventListener("change", () => {
+                        checkOut.min = checkIn.value || today;
+                        if (checkOut.value && checkOut.value < checkOut.min) checkOut.value = "";
+                    });
+                }
+
+                // Keep the active category visible in the scrollable bar
+                const active = document.querySelector(".hm-cat.active");
+                if (active) active.scrollIntoView({ inline: "center", block: "nearest" });
+            })();
+        </script>

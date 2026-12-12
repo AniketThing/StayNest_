@@ -1,0 +1,364 @@
+<% //=====================================// REVIEW DATA AND STATISTICS //=====================================const
+    hasCurrentUser=(typeof currUser !=="undefined" && currUser && currUser._id); const reviews=(listing.reviews || [])
+    .slice() .sort((a, b)=> new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+    const validReviews = reviews.filter((review) => {
+    const rating = Number(review.rating);
+    return rating >= 1 && rating <= 5; }); const total=validReviews.length; const counts={ 5: 0, 4: 0, 3: 0, 2: 0, 1: 0
+        }; let sum=0; validReviews.forEach((review)=> {
+        const rating = Number(review.rating);
+        counts[rating]++;
+        sum += rating;
+        });
+
+        const average = total > 0 ? sum / total : 0;
+        const averageText = average.toFixed(1);
+        const roundedAverage = Math.round(average);
+
+        const authorName = (review) => {
+        if (review.author && review.author.username) {
+        return review.author.username;
+        }
+        if (review.author && review.author.email) {
+        return review.author.email.split("@")[0];
+        }
+        return "StayNest Guest";
+        };
+
+        const isReviewAuthor = (review) => {
+        if (!hasCurrentUser || !review || !review.author) {
+        return false;
+        }
+        const authorId = review.author._id ? review.author._id : review.author;
+        return String(authorId) === String(currUser._id);
+        };
+
+        const formatDate = (review) => {
+        return review.createdAt
+        ? new Date(review.createdAt).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+        })
+        : "Recently";
+        };
+        %>
+
+
+        <!-- =====================================
+     GUEST REVIEWS DISPLAY
+===================================== -->
+
+        <section class="sn-reviews-section mt-5">
+
+            <!-- HEADING -->
+
+            <div class="sn-reviews-heading ps-3 ps-md-4">
+
+                <h3>
+                    Guest Reviews
+
+                    <% if (total> 0) { %>
+                        <span class="sn-reviews-count">
+                            <%= total %>
+                        </span>
+                        <% } %>
+                </h3>
+
+                <p>
+                 Every stay has a story. Discover what our guests are saying.
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+         IF REVIEWS AVAILABLE
+    ====================================== -->
+
+            <% if (total> 0) { %>
+
+
+                <!-- RATING SUMMARY -->
+
+                <div class="sn-summary">
+
+                    <div class="sn-summary-score">
+
+                        <span class="sn-summary-overline">
+                            OVERALL RATING
+                        </span>
+
+                        <div class="sn-summary-num">
+                            <%= averageText %>
+                        </div>
+
+                        <div class="sn-review-stars is-large">
+
+                            <% for (let i=1; i <=5; i++) { %>
+
+                                <i class="fa-solid fa-star <%= i <= roundedAverage ? '' : 'is-off' %>"></i>
+
+                                <% } %>
+
+                        </div>
+
+                        <div class="sn-summary-label">
+                            Based on <%= total %>
+                                review<%= total===1 ? "" : "s" %>
+                        </div>
+
+                    </div>
+
+
+                    <!-- RATING BREAKDOWN -->
+
+                    <div class="sn-summary-bars">
+
+                        <div class="sn-bars-heading">
+                            Rating Breakdown
+                            <span>Guest satisfaction</span>
+                        </div>
+
+                        <% [5, 4, 3, 2, 1].forEach(star=> { %>
+
+                            <div class="sn-bar-row">
+
+                                <span class="sn-bar-label">
+                                    <%= star %>
+                                        <i class="fa-solid fa-star"></i>
+                                </span>
+
+                                <div class="sn-bar-track">
+
+                                    <div class="sn-bar-fill"
+                                        style="--w: <%= Math.round((counts[star] / total) * 100) %>%">
+                                    </div>
+
+                                </div>
+
+                                <span class="sn-bar-count">
+                                    <%= counts[star] %>
+                                </span>
+
+                            </div>
+
+                            <% }) %>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+             REVIEW CARDS
+        ====================================== -->
+
+                <div class="sn-review-grid">
+
+                    <% validReviews.forEach((review, index)=> { %>
+
+                        <div class="sn-review-column">
+
+                            <article class="sn-review-display-card" style="--i: <%= index %>">
+
+
+                                <!-- QUOTE -->
+
+                                <div class="sn-quote-icon">
+                                    “
+                                </div>
+
+
+                                <!-- AUTHOR -->
+
+                                <div class="sn-review-display-header">
+
+                                    <div class="sn-review-avatar is-alt-<%= index % 3 %>">
+                                        <%= authorName(review).charAt(0).toUpperCase() %>
+                                    </div>
+
+                                    <div class="sn-review-author-info">
+
+                                        <h5>
+                                            <%= authorName(review) %>
+                                        </h5>
+
+                                        <small>
+                                            <i class="fa-regular fa-calendar"></i>
+                                            <%= formatDate(review) %>
+                                        </small>
+
+                                    </div>
+
+                                    <div class="sn-verified-icon" title="StayNest Guest">
+
+                                        <i class="fa-solid fa-circle-check"></i>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- RATING -->
+
+                                <div class="sn-review-meta">
+
+                                    <div class="sn-review-stars">
+
+                                        <% for (let i=1; i <=5; i++) { %>
+
+                                            <i
+                                                class="fa-solid fa-star <%= i <= Number(review.rating) ? '' : 'is-off' %>"></i>
+
+                                            <% } %>
+
+                                    </div>
+
+                                    <span class="sn-review-score">
+                                        <%= review.rating %> / 5
+                                    </span>
+
+                                </div>
+
+
+                                <!-- COMMENT -->
+
+                                <p class="sn-review-comment">
+                                    <%= review.comment %>
+                                </p>
+
+                                <button type="button" class="sn-read-more" hidden>
+
+                                    Read more
+
+                                </button>
+
+
+                                <!-- FOOTER -->
+
+                                <div class="sn-review-display-footer">
+
+                                    <span class="sn-review-edited">
+
+                                        <% if (review.isEdited) { %>
+
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                            Edited
+
+                                            <% } else { %>
+
+                                                <i class="fa-solid fa-heart"></i>
+                                                Guest experience
+
+                                                <% } %>
+
+                                    </span>
+
+
+                                    <!-- DELETE REVIEW (ONLY FOR REVIEW AUTHOR) -->
+
+                                    <% if (isReviewAuthor(review)) { %>
+
+                                        <form
+                                            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                            method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this review?');">
+
+                                            <button type="submit" class="sn-review-delete">
+
+                                                <i class="fa-regular fa-trash-can"></i>
+                                                Delete
+
+                                            </button>
+
+                                        </form>
+
+                                        <% } %>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                        <% }) %>
+
+                </div>
+
+
+                <!-- =====================================
+             NO REVIEWS AVAILABLE
+        ====================================== -->
+
+                <% } else { %>
+
+                    <div class="sn-no-reviews">
+
+                        <div class="sn-no-reviews-icon">
+                            <i class="fa-regular fa-comment-dots"></i>
+                        </div>
+
+                        <div class="sn-empty-label">
+                            BE THE FIRST
+                        </div>
+
+                        <h5>No Reviews Yet</h5>
+
+                        <p>
+                            This beautiful stay is waiting for its first review.
+                            Share your experience with future guests!
+                        </p>
+
+                        <a href="#reviewComment">
+
+                            <i class="fa-solid fa-pen"></i>
+                            Write Your First Review
+
+                        </a>
+
+                    </div>
+
+                    <% } %>
+
+        </section>
+
+
+        <!-- =====================================
+     READ MORE JAVASCRIPT
+===================================== -->
+
+        <script>
+
+            document.addEventListener("DOMContentLoaded", function () {
+
+                document.querySelectorAll(".sn-review-comment").forEach(function (comment) {
+
+                    const button = comment.nextElementSibling;
+
+                    if (!button || !button.classList.contains("sn-read-more")) {
+                        return;
+                    }
+
+                    if (comment.scrollHeight > comment.clientHeight + 1) {
+
+                        button.hidden = false;
+
+                        button.addEventListener("click", function () {
+
+                            const isOpen = comment.classList.toggle("is-open");
+
+                            button.textContent = isOpen
+                                ? "Show less"
+                                : "Read more";
+
+                        });
+
+                    }
+
+                });
+
+            });
+
+        </script>
+

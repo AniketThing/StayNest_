@@ -1,0 +1,419 @@
+/* =========================================================
+   StayNest — About page styles
+   File: public/css/about.css
+   Scope: classes prefixed with .ab- (no clashes with older .sn-about-* rules)
+   ========================================================= */
+
+.ab {
+    --ab-coral: #ff5a5f;
+    --ab-coral-d: #e8434a;
+    --ab-tint: #fff3f2;
+    --ab-ink: #14213d;
+    --ab-text: #2a3147;
+    --ab-muted: #687087;
+    --ab-line: #e7e9f1;
+    --ab-bg: #f7f8fc;
+    --ab-radius: 18px;
+    --ab-shadow: 0 1px 2px rgba(20, 33, 61, 0.04), 0 10px 30px -18px rgba(20, 33, 61, 0.25);
+    --ab-nav-offset: 0px;
+    /* set to your navbar height if the navbar is sticky */
+
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ab-text);
+    background: #fff;
+}
+
+.ab h1,
+.ab h2,
+.ab h3 {
+    color: var(--ab-ink);
+    letter-spacing: -0.02em;
+}
+
+.ab a {
+    text-decoration: none;
+}
+
+.ab :focus-visible {
+    outline: 3px solid rgba(255, 90, 95, 0.45);
+    outline-offset: 2px;
+}
+
+/* ---------------- Hero ---------------- */
+.ab-hero {
+    padding: 4.5rem 0 3.25rem;
+    background:
+        radial-gradient(60% 90% at 90% 0%, rgba(255, 90, 95, 0.14), transparent 60%),
+        radial-gradient(40% 70% at 0% 100%, rgba(255, 179, 107, 0.16), transparent 65%),
+        linear-gradient(180deg, #fff6f4 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--ab-line);
+}
+
+.ab-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ab-coral-d);
+    background: #fff;
+    border: 1px solid #ffd5d3;
+    border-radius: 999px;
+}
+
+.ab-hero h1 {
+    max-width: 20ch;
+    margin: 0 0 0.9rem;
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.ab-lead {
+    max-width: 62ch;
+    margin: 0 0 1.75rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ab-muted);
+}
+
+.ab-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.ab-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ab-ink);
+    background: #fff;
+    border: 1.5px solid var(--ab-line);
+    border-radius: 999px;
+}
+
+.ab-pill i {
+    color: var(--ab-coral);
+    font-size: 0.9rem;
+}
+
+.ab-pill:hover {
+    color: var(--ab-coral-d);
+    border-color: var(--ab-coral);
+    background: var(--ab-tint);
+}
+
+.ab-pill.is-active {
+    color: #fff;
+    background: var(--ab-coral);
+    border-color: var(--ab-coral);
+    box-shadow: 0 10px 20px -10px rgba(255, 90, 95, 0.9);
+}
+
+.ab-pill.is-active i {
+    color: #fff;
+}
+
+/* ---------------- Body / sections ---------------- */
+.ab-body {
+    padding: 3.5rem 0 4.5rem;
+    background: var(--ab-bg);
+}
+
+.ab-section {
+    scroll-margin-top: calc(var(--ab-nav-offset) + 1.5rem);
+    padding-bottom: 3.5rem;
+}
+
+.ab-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+.ab-step {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ab-coral-d);
+    background: var(--ab-tint);
+    border: 1px solid #ffd5d3;
+    border-radius: 14px;
+}
+
+.ab-head h2 {
+    margin: 0 0 0.25rem;
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    font-weight: 800;
+}
+
+.ab-head p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ab-muted);
+}
+
+/* ---------------- Cards ---------------- */
+.ab-card {
+    height: 100%;
+    padding: 1.6rem 1.5rem;
+    background: #fff;
+    border: 1px solid var(--ab-line);
+    border-radius: var(--ab-radius);
+    box-shadow: var(--ab-shadow);
+}
+
+.ab-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.ab-card p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--ab-muted);
+}
+
+.ab-service:hover {
+    border-color: #ffc9c7;
+    box-shadow: 0 1px 2px rgba(20, 33, 61, 0.04), 0 18px 36px -18px rgba(255, 90, 95, 0.35);
+}
+
+.ab-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.1rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    color: #fff;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff8a5b, var(--ab-coral-d));
+    box-shadow: 0 12px 22px -12px rgba(255, 90, 95, 0.95);
+}
+
+/* ---------------- About Us ---------------- */
+.ab-story {
+    padding: 2rem 1.75rem;
+}
+
+@media (min-width: 768px) {
+    .ab-story {
+        padding: 2.4rem 2.4rem;
+    }
+}
+
+.ab-story p {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.ab-story p:last-child {
+    margin-bottom: 0;
+}
+
+.ab-story .ab-first::first-line {
+    color: var(--ab-ink);
+    font-weight: 700;
+}
+
+.ab-tiles {
+    display: grid;
+    gap: 0.9rem;
+    height: 100%;
+}
+
+.ab-tile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    background: #fff;
+    border: 1px solid var(--ab-line);
+    border-left: 4px solid var(--ab-coral);
+    border-radius: 14px;
+    box-shadow: var(--ab-shadow);
+}
+
+.ab-tile .ico {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--ab-coral-d);
+    background: var(--ab-tint);
+    border-radius: 12px;
+    font-size: 1.05rem;
+}
+
+.ab-tile strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ab-ink);
+}
+
+.ab-tile span {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--ab-muted);
+}
+
+/* ---------------- Policy lists (privacy + terms) ---------------- */
+.ab-policy {
+    margin: 0;
+    padding: 0.5rem 1.5rem;
+    list-style: none;
+    background: #fff;
+    border: 1px solid var(--ab-line);
+    border-radius: var(--ab-radius);
+    box-shadow: var(--ab-shadow);
+}
+
+.ab-policy li {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--ab-line);
+}
+
+.ab-policy li:last-child {
+    border-bottom: 0;
+}
+
+.ab-policy .ico {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: var(--ab-coral-d);
+    background: var(--ab-tint);
+    border-radius: 12px;
+}
+
+.ab-policy h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.ab-policy p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--ab-muted);
+}
+
+.ab-policy a {
+    font-weight: 700;
+    color: var(--ab-coral-d);
+}
+
+.ab-policy a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- Closing CTA ---------------- */
+.ab-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.9rem 2rem;
+    color: #fff;
+    border-radius: 22px;
+    background:
+        radial-gradient(80% 80% at 100% 0%, rgba(255, 90, 95, 0.4), transparent 60%),
+        linear-gradient(160deg, #1b2c52, #0e1830);
+    box-shadow: 0 24px 50px -26px rgba(14, 24, 48, 0.8);
+}
+
+.ab-cta h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.ab-cta p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.ab-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.ab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.ab-btn-solid {
+    color: #fff;
+    background: linear-gradient(120deg, #ff7a6b, var(--ab-coral) 55%, var(--ab-coral-d));
+    box-shadow: 0 12px 24px -12px rgba(255, 90, 95, 0.95);
+}
+
+.ab-btn-solid:hover {
+    color: #fff;
+    filter: brightness(1.06);
+}
+
+.ab-btn-ghost {
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
+
+.ab-btn-ghost:hover {
+    color: var(--ab-ink);
+    background: #fff;
+    border-color: #fff;
+}
+
+@media (max-width: 575.98px) {
+    .ab-hero {
+        padding: 3rem 0 2.25rem;
+    }
+
+    .ab-pill {
+        flex: 1 1 calc(50% - 0.6rem);
+        justify-content: center;
+        padding: 0.6rem 0.7rem;
+        font-size: 0.84rem;
+    }
+
+    .ab-head {
+        gap: 0.8rem;
+    }
+
+    .ab-cta {
+        padding: 1.5rem 1.25rem;
+    }
+}

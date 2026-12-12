@@ -1,0 +1,304 @@
+<% layout("/layouts/boilerplate") %>
+
+    <% const activeTab=typeof activeSection !=="undefined" && activeSection ? activeSection : "all" ; %>
+        <% const user=typeof currUser !=="undefined" && currUser ? currUser : null; %>
+
+            <link rel="preconnect" href="https://fonts.googleapis.com" />
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+            <link
+                href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+                rel="stylesheet" />
+            <link rel="stylesheet" href="/css/support.css" />
+
+            <div class="sp">
+
+                <!-- ================= HERO ================= -->
+                <header class="sp-hero">
+                    <div class="container">
+                        <span class="sp-badge"><i class="fa-solid fa-life-ring" aria-hidden="true"></i>StayNest Support
+                            Hub</span>
+                        <h1>How can we help you today?</h1>
+                        <p class="sp-lead">
+                            Everything in one place: quick answers, guest and host safety guidelines, cancellation
+                            policies and direct contact support.
+                        </p>
+
+                        <nav class="sp-pills" aria-label="Support sections">
+                            <a href="#help-center" class="sp-pill <%= activeTab === 'help' ? 'is-active' : '' %>" <%-
+                                activeTab==='help' ? 'aria-current="true"' : '' %>>
+                                <i class="fa-solid fa-circle-question" aria-hidden="true"></i>Help Center
+                            </a>
+                            <a href="#safety-information"
+                                class="sp-pill <%= activeTab === 'safety' ? 'is-active' : '' %>" <%-
+                                activeTab==='safety' ? 'aria-current="true"' : '' %>>
+                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Safety Information
+                            </a>
+                            <a href="#cancellation-options"
+                                class="sp-pill <%= activeTab === 'cancellation' ? 'is-active' : '' %>" <%-
+                                activeTab==='cancellation' ? 'aria-current="true"' : '' %>>
+                                <i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i>Cancellation Options
+                            </a>
+                            <a href="#contact-us" class="sp-pill <%= activeTab === 'contact' ? 'is-active' : '' %>" <%-
+                                activeTab==='contact' ? 'aria-current="true"' : '' %>>
+                                <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>Contact Us
+                            </a>
+                        </nav>
+
+                        <ul class="sp-facts">
+                            <li><i class="fa-regular fa-clock" aria-hidden="true"></i>Replies within 24 hours on
+                                business days</li>
+                            <li><i class="fa-solid fa-headset" aria-hidden="true"></i>Mon – Sat, 9:00 AM – 7:00 PM IST
+                            </li>
+                        </ul>
+                    </div>
+                </header>
+
+                <main class="sp-body">
+                    <div class="container">
+
+                        <!-- ================= 1. HELP CENTER ================= -->
+                        <section id="help-center" class="sp-section" aria-labelledby="help-title">
+                            <div class="sp-head">
+                                <span class="sp-step" aria-hidden="true">01</span>
+                                <div>
+                                    <h2 id="help-title">Help Center</h2>
+                                    <p>Common questions for booking stays, managing listings and accounts.</p>
+                                </div>
+                            </div>
+
+                            <div class="accordion sp-accordion" id="helpAccordion">
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="faqOneHeading">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                                            How do I search and filter stays by destination or category?
+                                        </button>
+                                    </h3>
+                                    <div id="faqOne" class="accordion-collapse collapse show"
+                                        aria-labelledby="faqOneHeading" data-bs-parent="#helpAccordion">
+                                        <div class="accordion-body">
+                                            Use the navbar search bar or the category filter bar on the Explore Stays
+                                            page to filter properties by city, country, title, or stay category.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="faqTwoHeading">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false"
+                                            aria-controls="faqTwo">
+                                            How do I create, edit, or delete my property listing?
+                                        </button>
+                                    </h3>
+                                    <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqTwoHeading"
+                                        data-bs-parent="#helpAccordion">
+                                        <div class="accordion-body">
+                                            Sign in to your account and click <strong>Add Listing</strong> to publish a
+                                            new stay. Only the verified listing owner can edit or delete their own
+                                            property and manage its details.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="faqThreeHeading">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false"
+                                            aria-controls="faqThree">
+                                            Can I leave a rating and review after checking out?
+                                        </button>
+                                    </h3>
+                                    <div id="faqThree" class="accordion-collapse collapse"
+                                        aria-labelledby="faqThreeHeading" data-bs-parent="#helpAccordion">
+                                        <div class="accordion-body">
+                                            Yes. Open any listing page while signed in, select a star rating, write your
+                                            feedback, and submit your review to help other travelers.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="sp-more">Can’t find your answer? <a href="#contact-us">Contact our support
+                                    team</a>.</p>
+                        </section>
+
+                        <!-- ================= 2. SAFETY INFORMATION ================= -->
+                        <section id="safety-information" class="sp-section" aria-labelledby="safety-title">
+                            <div class="sp-head">
+                                <span class="sp-step" aria-hidden="true">02</span>
+                                <div>
+                                    <h2 id="safety-title">Safety Information</h2>
+                                    <p>Practical guidelines for safe stays, verified locations and account security.</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <article class="sp-card">
+                                        <div class="sp-icon"><i class="fa-solid fa-map-pin" aria-hidden="true"></i>
+                                        </div>
+                                        <h3>Check Location &amp; Map</h3>
+                                        <p>Review neighborhood details and the interactive map pin on each listing page
+                                            before traveling.</p>
+                                    </article>
+                                </div>
+                                <div class="col-md-4">
+                                    <article class="sp-card">
+                                        <div class="sp-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                                        </div>
+                                        <h3>Protect Account Access</h3>
+                                        <p>Use a strong password, sign out on shared devices, and never share sensitive
+                                            personal credentials.</p>
+                                    </article>
+                                </div>
+                                <div class="col-md-4">
+                                    <article class="sp-card">
+                                        <div class="sp-icon"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i>
+                                        </div>
+                                        <h3>Emergency Readiness</h3>
+                                        <p>Save local emergency numbers and confirm entry instructions, smoke alarms,
+                                            and first-aid access upon arrival.</p>
+                                    </article>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ================= 3. CANCELLATION OPTIONS ================= -->
+                        <section id="cancellation-options" class="sp-section" aria-labelledby="cancel-title">
+                            <div class="sp-head">
+                                <span class="sp-step" aria-hidden="true">03</span>
+                                <div>
+                                    <h2 id="cancel-title">Cancellation Options</h2>
+                                    <p>A clear overview of standard cancellation tiers before you confirm plans.</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <article class="sp-card sp-policy">
+                                        <span class="sp-tier">Flexible</span>
+                                        <h3>Full Refund Window</h3>
+                                        <p>Cancel up to 24 hours before check-in for a full refund of the nightly stay
+                                            amount.</p>
+                                        <div class="sp-when"><i class="fa-regular fa-clock" aria-hidden="true"></i>Up to
+                                            24 hrs before check-in</div>
+                                    </article>
+                                </div>
+                                <div class="col-md-4">
+                                    <article class="sp-card sp-policy is-moderate">
+                                        <span class="sp-tier">Moderate</span>
+                                        <h3>5-Day Notice Policy</h3>
+                                        <p>Cancel at least 5 days prior to arrival for a full stay refund; later changes
+                                            may incur partial fees.</p>
+                                        <div class="sp-when"><i class="fa-regular fa-calendar-check"
+                                                aria-hidden="true"></i>At least 5 days before arrival</div>
+                                    </article>
+                                </div>
+                                <div class="col-md-4">
+                                    <article class="sp-card sp-policy is-firm">
+                                        <span class="sp-tier">Firm</span>
+                                        <h3>Advance Planning Tier</h3>
+                                        <p>Best for discounted seasonal bookings; adjustments made close to check-in
+                                            follow host terms.</p>
+                                        <div class="sp-when"><i class="fa-solid fa-user-tie"
+                                                aria-hidden="true"></i>Close-to-check-in changes follow host terms</div>
+                                    </article>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ================= 4. CONTACT US ================= -->
+                        <section id="contact-us" class="sp-section" aria-labelledby="contact-title">
+                            <div class="sp-head">
+                                <span class="sp-step" aria-hidden="true">04</span>
+                                <div>
+                                    <h2 id="contact-title">Contact Us</h2>
+                                    <p>Send a message to the StayNest support team for help with your account or
+                                        listing.</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-4 align-items-stretch">
+                                <div class="col-lg-7">
+                                    <div class="sp-form-card">
+                                        <form action="/support/contact" method="POST" class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="supportName" class="form-label">Your Name</label>
+                                                <input type="text" id="supportName" name="name" class="form-control"
+                                                    placeholder="Enter your full name" autocomplete="name"
+                                                    value="<%= user && user.username ? user.username : '' %>"
+                                                    required />
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label for="supportEmail" class="form-label">Email Address</label>
+                                                <input type="email" id="supportEmail" name="email" class="form-control"
+                                                    placeholder="you@example.com" autocomplete="email"
+                                                    value="<%= user && user.email ? user.email : '' %>" required />
+                                            </div>
+
+                                            <div class="col-12">
+                                                <label for="supportTopic" class="form-label">Topic</label>
+                                                <select id="supportTopic" name="topic" class="form-select">
+                                                    <option value="Help Center">Help Center</option>
+                                                    <option value="Safety Information">Safety Information</option>
+                                                    <option value="Cancellation Options">Cancellation Options</option>
+                                                    <option value="Listing & Account Support">Listing &amp; Account
+                                                        Support</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <label for="supportMessage" class="form-label">Message</label>
+                                                <textarea id="supportMessage" name="message" rows="5"
+                                                    class="form-control" placeholder="Describe how we can assist you..."
+                                                    required></textarea>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <button type="submit" class="sp-submit">
+                                                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Send
+                                                    Support Request
+                                                </button>
+                                                <p class="sp-form-note">We’ll reply to the email address you enter
+                                                    above.</p>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-5">
+                                    <aside class="sp-side">
+                                        <h3>Direct Support Channels</h3>
+                                        <p>Our team typically responds within 24 hours on business days.</p>
+
+                                        <ul class="sp-channels">
+                                            <li>
+                                                <span class="ico"><i class="fa-solid fa-envelope"
+                                                        aria-hidden="true"></i></span>
+                                                <div><small>Email</small><strong>support@staynest.in</strong></div>
+                                            </li>
+                                            <li>
+                                                <span class="ico"><i class="fa-solid fa-phone"
+                                                        aria-hidden="true"></i></span>
+                                                <div><small>Phone</small><strong>+91 20 2450 8890</strong></div>
+                                            </li>
+                                            <li>
+                                                <span class="ico"><i class="fa-solid fa-clock"
+                                                        aria-hidden="true"></i></span>
+                                                <div><small>Support hours</small><strong>Mon – Sat, 9:00 AM – 7:00 PM
+                                                        IST</strong></div>
+                                            </li>
+                                        </ul>
+
+                                        <a href="/listings" class="sp-back"><i class="fa-solid fa-compass"
+                                                aria-hidden="true"></i>Back to Explore Stays</a>
+                                    </aside>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </main>
+            </div>

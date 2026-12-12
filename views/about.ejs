@@ -1,0 +1,228 @@
+<% layout("/layouts/boilerplate") %>
+
+    <% const activeAboutTab=typeof activeSection !=="undefined" && activeSection ? activeSection : "all" ; %>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet" />
+        <link rel="stylesheet" href="/css/about.css" />
+
+        <div class="ab">
+
+            <!-- ================= HERO ================= -->
+            <header class="ab-hero">
+                <div class="container">
+                    <span class="ab-badge"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>About
+                        StayNest</span>
+                    <h1>Built for modern stays and effortless hosting.</h1>
+                    <p class="ab-lead">
+                        Everything in one place: who we are, the core services we provide, how we handle privacy, and
+                        the terms that guide platform use.
+                    </p>
+
+                    <nav class="ab-pills" aria-label="About StayNest sections">
+                        <a href="#about-us" class="ab-pill <%= activeAboutTab === 'about' ? 'is-active' : '' %>" <%-
+                            activeAboutTab==='about' ? 'aria-current="true"' : '' %>>
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>About Us
+                        </a>
+                        <a href="#our-services" class="ab-pill <%= activeAboutTab === 'services' ? 'is-active' : '' %>"
+                            <%- activeAboutTab==='services' ? 'aria-current="true"' : '' %>>
+                            <i class="fa-solid fa-concierge-bell" aria-hidden="true"></i>Our Services
+                        </a>
+                        <a href="#privacy-policy" class="ab-pill <%= activeAboutTab === 'privacy' ? 'is-active' : '' %>"
+                            <%- activeAboutTab==='privacy' ? 'aria-current="true"' : '' %>>
+                            <i class="fa-solid fa-user-lock" aria-hidden="true"></i>Privacy Policy
+                        </a>
+                        <a href="#terms-conditions" class="ab-pill <%= activeAboutTab === 'terms' ? 'is-active' : '' %>"
+                            <%- activeAboutTab==='terms' ? 'aria-current="true"' : '' %>>
+                            <i class="fa-solid fa-file-contract" aria-hidden="true"></i>Terms &amp; Conditions
+                        </a>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="ab-body">
+                <div class="container">
+
+                    <!-- ================= 1. ABOUT US ================= -->
+                    <section id="about-us" class="ab-section" aria-labelledby="about-title">
+                        <div class="ab-head">
+                            <span class="ab-step" aria-hidden="true">01</span>
+                            <div>
+                                <h2 id="about-title">About Us</h2>
+                                <p>Connecting travelers with memorable stays and giving hosts simple listing tools.</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 align-items-stretch">
+                            <div class="col-lg-7">
+                                <div class="ab-card ab-story">
+                                    <p class="ab-first">
+                                        StayNest is a property discovery and hosting platform where travelers can browse
+                                        stays across destinations, filter by category or search query, check exact
+                                        locations on a map, and read honest reviews.
+                                    </p>
+                                    <p>
+                                        For property owners, StayNest streamlines creating, updating, and managing
+                                        listings with authenticated ownership controls so every host stays in charge of
+                                        their space.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5">
+                                <div class="ab-tiles">
+                                    <div class="ab-tile">
+                                        <span class="ico"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span>
+                                        <div><strong>Search &amp; Filter</strong><span>By city, country, or
+                                                category</span></div>
+                                    </div>
+                                    <div class="ab-tile">
+                                        <span class="ico"><i class="fa-solid fa-map-location-dot"
+                                                aria-hidden="true"></i></span>
+                                        <div><strong>Mapbox View</strong><span>Clear location pins on stays</span></div>
+                                    </div>
+                                    <div class="ab-tile">
+                                        <span class="ico"><i class="fa-solid fa-user-gear"
+                                                aria-hidden="true"></i></span>
+                                        <div><strong>Host Controls</strong><span>Create, edit &amp; remove
+                                                listings</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 2. OUR SERVICES ================= -->
+                    <section id="our-services" class="ab-section" aria-labelledby="services-title">
+                        <div class="ab-head">
+                            <span class="ab-step" aria-hidden="true">02</span>
+                            <div>
+                                <h2 id="services-title">Our Services</h2>
+                                <p>Core features designed for smooth discovery, hosting, and community feedback.</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <article class="ab-card ab-service">
+                                    <div class="ab-icon"><i class="fa-solid fa-magnifying-glass-location"
+                                            aria-hidden="true"></i></div>
+                                    <h3>Stay Discovery</h3>
+                                    <p>Explore stays by destination, price, or category with quick search from the home
+                                        page and navbar.</p>
+                                </article>
+                            </div>
+                            <div class="col-md-4">
+                                <article class="ab-card ab-service">
+                                    <div class="ab-icon"><i class="fa-solid fa-house-user" aria-hidden="true"></i></div>
+                                    <h3>Property Management</h3>
+                                    <p>Add photos, set nightly pricing, choose categories, and update listing details
+                                        anytime as an owner.</p>
+                                </article>
+                            </div>
+                            <div class="col-md-4">
+                                <article class="ab-card ab-service">
+                                    <div class="ab-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
+                                    <h3>Ratings &amp; Reviews</h3>
+                                    <p>Share ratings and written reviews on listings to help future guests make informed
+                                        choices.</p>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 3. PRIVACY POLICY ================= -->
+                    <section id="privacy-policy" class="ab-section" aria-labelledby="privacy-title">
+                        <div class="ab-head">
+                            <span class="ab-step" aria-hidden="true">03</span>
+                            <div>
+                                <h2 id="privacy-title">Privacy Policy</h2>
+                                <p>How account details, sessions, and submitted information are handled.</p>
+                            </div>
+                        </div>
+
+                        <ul class="ab-policy">
+                            <li>
+                                <span class="ico"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Account Data</h3>
+                                    <p>Information provided during sign-up or login is used to authenticate sessions and
+                                        identify listing or review authors.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="ico"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Session &amp; Cookies</h3>
+                                    <p>Session cookies keep you signed in securely and power temporary status messages.
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="ico"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Support Requests</h3>
+                                    <p>Details submitted through the <a href="/support#contact-us">Contact Us</a> form
+                                        are used strictly to address your inquiry.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- ================= 4. TERMS & CONDITIONS ================= -->
+                    <section id="terms-conditions" class="ab-section" aria-labelledby="terms-title">
+                        <div class="ab-head">
+                            <span class="ab-step" aria-hidden="true">04</span>
+                            <div>
+                                <h2 id="terms-title">Terms &amp; Conditions</h2>
+                                <p>Standard rules for listing content, reviews, and platform usage.</p>
+                            </div>
+                        </div>
+
+                        <ul class="ab-policy">
+                            <li>
+                                <span class="ico"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Accurate Listings</h3>
+                                    <p>Hosts agree to provide truthful property descriptions, pricing, and location
+                                        details.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="ico"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Respectful Community</h3>
+                                    <p>Reviews and messages must remain accurate, lawful, and respectful of other users.
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="ico"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>Ownership &amp; Access</h3>
+                                    <p>Editing or deleting a listing or review is restricted to its authorized creator.
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- ================= CLOSING CTA ================= -->
+                    <aside class="ab-cta" aria-label="Next steps">
+                        <div>
+                            <h2>Have a question?</h2>
+                            <p>Visit the Support Hub or start exploring stays.</p>
+                        </div>
+                        <div class="ab-cta-actions">
+                            <a href="/support" class="ab-btn ab-btn-solid"><i class="fa-solid fa-life-ring"
+                                    aria-hidden="true"></i>Support Hub</a>
+                            <a href="/listings" class="ab-btn ab-btn-ghost"><i class="fa-solid fa-compass"
+                                    aria-hidden="true"></i>Explore Stays</a>
+                        </div>
+                    </aside>
+
+                </div>
+            </main>
+        </div>

@@ -1,0 +1,98 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container new-listing-container">
+
+        <div class="form-heading">
+            <span class="form-tag">StayNest Host</span>
+            <h2>Create a New Listing</h2>
+            <p>Share your beautiful place with travellers around the world.</p>
+        </div>
+
+        <div class="listing-form-card">
+
+            <form method="POST" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fa-solid fa-heading me-2"></i>Listing Title
+                    </label>
+                    <input type="text" name="listing[title]" class="form-control custom-input"
+                        placeholder="e.g. Beautiful Beachfront Villa" minlength="3" maxlength="100" required>
+                    <div class="invalid-feedback">Title must contain 3 to 100 characters.</div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fa-solid fa-align-left me-2"></i>Description
+                    </label>
+                    <textarea name="listing[description]" class="form-control custom-input" rows="5"
+                        placeholder="Describe your property, facilities and special features..." minlength="10"
+                        maxlength="1000" required></textarea>
+                    <div class="invalid-feedback">Description must contain 10 to 1000 characters.</div>
+                </div>
+
+                <!-- Upload Image -->
+                <div class="mb-4">
+                    <label class="form-label" for="imageFile">
+                        <i class="fa-solid fa-upload me-2"></i>Or Upload Image
+                    </label>
+                    <input type="file" name="image" id="imageFile" class="form-control custom-input" accept="image/*">
+                    <div class="invalid-feedback">Please upload an image.</div>
+
+                    <div class="image-preview-box mt-3" id="filePreviewBox">
+                        <i class="fa-regular fa-image"></i>
+                        <p>Uploaded image preview will appear here</p>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fa-solid fa-indian-rupee-sign me-2"></i>Price Per Night
+                    </label>
+                    <input type="number" name="listing[price]" class="form-control custom-input"
+                        placeholder="Enter price in INR" min="1" max="1000000" step="1" required>
+                    <div class="invalid-feedback">Price must be between ₹1 and ₹10,00,000.</div>
+                </div>
+
+                <div class="row">
+
+                    <!-- Location -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">
+                            <i class="fa-solid fa-location-dot me-2"></i>Location
+                        </label>
+                        <input type="text" name="listing[location]" class="form-control custom-input"
+                            placeholder="e.g. Mumbai" minlength="2" maxlength="100" required>
+                        <div class="invalid-feedback">Location must contain 2 to 100 characters.</div>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">
+                            <i class="fa-solid fa-globe me-2"></i>Country
+                        </label>
+                        <input type="text" name="listing[country]" class="form-control custom-input"
+                            placeholder="e.g. India" minlength="2" maxlength="60" required>
+                        <div class="invalid-feedback">Country must contain 2 to 60 characters.</div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a href="/listings" class="btn btn-light cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-danger submit-btn">
+                        <i class="fa-solid fa-plus me-2"></i>Create Listing
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>

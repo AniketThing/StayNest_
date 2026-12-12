@@ -1,0 +1,323 @@
+<nav class="navbar navbar-expand-lg sn-navbar sticky-top" aria-label="Main navigation">
+
+    <div class="container">
+
+        <!-- LOGO -->
+        <a href="/listings" class="sn-logo">
+            <span class="sn-logo-icon" aria-hidden="true">
+                <i class="fa-solid fa-house"></i>
+            </span>
+
+            <span class="sn-logo-text">
+                Stay<span class="text-danger-emphasis">Nest</span>
+            </span>
+        </a>
+
+        <!-- MOBILE TOGGLER -->
+        <button class="navbar-toggler sn-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#snNavbar"
+            aria-controls="snNavbar" aria-expanded="false" aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAVBAR CONTENT -->
+        <div class="collapse navbar-collapse" id="snNavbar">
+
+            <!-- NAVIGATION LINKS -->
+            <ul class="navbar-nav mx-auto sn-links">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/listings">
+                        Explore Stays
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/listings/new">
+                        Add Listing
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- SEARCH BAR -->
+            <form class="sn-search" action="/listings" method="GET" role="search">
+
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+
+                <input type="search" name="search" placeholder="Search destinations..."
+                    aria-label="Search destinations">
+
+                <button type="submit" aria-label="Search">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            
+
+      <style>
+    .sn-auth {
+        --sn-red: #dc3545;
+        --sn-red-dark: #bb2d3b;
+        --sn-ink: #1b2233;
+    }
+
+    /* Desktop वर left side ला खूप कमी margin */
+    @media (min-width: 992px) {
+        .sn-auth.ms-lg-3,
+        .sn-auth.ms-lg-4 {
+            margin-left: 0.4rem !important;
+        }
+    }
+
+    /* Shared pill shape */
+    .sn-auth .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        height: 40px;
+        padding: 0 1.15rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+    .sn-auth .btn:focus-visible,
+    .sn-avatar-btn:focus-visible {
+        outline: 3px solid rgba(220, 53, 69, 0.45);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    /* Log in: red outline */
+    .sn-btn-login {
+        color: var(--sn-red);
+        background: rgba(220, 53, 69, 0.05);
+        border: 1.5px solid rgba(220, 53, 69, 0.55);
+    }
+
+    .sn-btn-login:hover {
+        color: #fff;
+        border-color: var(--sn-red);
+        background: var(--sn-red);
+    }
+
+    /* Sign up: rich red gradient */
+    .sn-btn-signup {
+        color: #fff;
+        border: 0;
+        background: linear-gradient(120deg, var(--sn-red), var(--sn-red-dark));
+        box-shadow: 0 8px 18px -8px rgba(220, 53, 69, 0.75);
+    }
+
+    .sn-btn-signup:hover {
+        color: #fff;
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px -8px rgba(187, 45, 59, 0.9);
+    }
+
+    /* Logged-in avatar */
+    .sn-avatar-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.25rem 0.7rem 0.25rem 0.25rem;
+        border: 1.5px solid rgba(220, 53, 69, 0.35);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--sn-ink);
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: all 0.2s ease;
+    }
+
+    .sn-avatar-btn:hover,
+    .sn-avatar-btn[aria-expanded="true"] {
+        border-color: var(--sn-red);
+        background: rgba(220, 53, 69, 0.05);
+    }
+
+    .sn-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--sn-red), var(--sn-red-dark));
+    }
+
+    .sn-avatar-name {
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sn-avatar-btn::after {
+        margin-left: 0.1rem;
+    }
+
+    .sn-menu {
+        min-width: 230px;
+        padding: 0.5rem;
+        border: 1px solid #f5c6cb;
+        border-radius: 14px;
+        box-shadow: 0 18px 40px -18px rgba(187, 45, 59, 0.35);
+    }
+
+    .sn-menu-head {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.55rem 0.6rem 0.7rem;
+    }
+
+    .sn-menu-head .sn-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .sn-menu-head small {
+        display: block;
+        color: #8a90a2;
+        font-size: 0.72rem;
+    }
+
+    .sn-menu-head strong {
+        display: block;
+        font-size: 0.86rem;
+        color: var(--sn-ink);
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sn-menu .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        border-radius: 9px;
+        padding: 0.55rem 0.7rem;
+        font-size: 0.88rem;
+        font-weight: 500;
+    }
+
+    .sn-menu .dropdown-item:hover {
+        background: rgba(220, 53, 69, 0.08);
+        color: var(--sn-red-dark);
+    }
+
+    .sn-menu .dropdown-item i {
+        width: 16px;
+        text-align: center;
+        color: #8a90a2;
+    }
+
+    .sn-menu .dropdown-item:hover i {
+        color: var(--sn-red-dark);
+    }
+
+    .sn-menu form {
+        margin: 0;
+    }
+
+    .sn-menu .sn-logout {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        color: var(--sn-red);
+        font-weight: 600;
+    }
+
+    .sn-menu .sn-logout:hover {
+        background: rgba(220, 53, 69, 0.1);
+        color: var(--sn-red-dark);
+    }
+
+    .sn-menu .sn-logout i {
+        color: var(--sn-red);
+    }
+
+    /* Inside the collapsed mobile menu: full-width buttons */
+    @media (max-width: 991.98px) {
+        .sn-auth {
+            flex-direction: column;
+            align-items: stretch !important;
+        }
+
+        .sn-auth .btn {
+            width: 100%;
+            height: 44px;
+        }
+
+        .sn-avatar-btn {
+            width: 100%;
+        }
+
+        .sn-menu {
+            width: 100%;
+        }
+    }
+</style>
+        
+        <!-- AUTH LINKS -->
+        <ul class="navbar-nav ms-lg-4 sn-auth align-items-lg-center gap-2 mt-3 mt-lg-0">
+            <% if (typeof currUser !=="undefined" && currUser) { %>
+                <% const who=currUser.email || currUser.username || "Account" ; %>
+                    <li class="nav-item dropdown">
+                        <button class="sn-avatar-btn dropdown-toggle" type="button" id="accountMenu" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Account menu">
+                            <span class="sn-avatar" aria-hidden="true">
+                                <%= who.charAt(0).toUpperCase() %>
+                            </span>
+                            <span class="sn-avatar-name">
+                                <%= who.split("@")[0] %>
+                            </span>
+                        </button>
+        
+                        <div class="dropdown-menu dropdown-menu-end sn-menu" aria-labelledby="accountMenu">
+                            <div class="sn-menu-head">
+                                <span class="sn-avatar" aria-hidden="true">
+                                    <%= who.charAt(0).toUpperCase() %>
+                                </span>
+                                <div>
+                                    <small>Signed in as</small>
+                                    <strong>
+                                        <%= who %>
+                                    </strong>
+                                </div>
+                            </div>
+                            <hr class="dropdown-divider" />
+                            <form action="/logout" method="POST">
+                                <button type="submit" class="dropdown-item sn-logout">
+                                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Log out
+                                </button>
+                            </form>
+                        </div>
+                    </li>
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a class="btn sn-btn-login" href="/login">Log in</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn sn-btn-signup" href="/signup">
+                                <i class="fa-solid fa-user-plus" aria-hidden="true"></i>Sign up
+                            </a>
+                        </li>
+                        <% } %>
+        </ul>
+
+
+        </div>
+    </div>
+</nav>

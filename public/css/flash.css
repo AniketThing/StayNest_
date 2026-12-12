@@ -1,0 +1,63 @@
+/* Center Screen Floating Container (Full Width / Responsive) */
+.flash-container {
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: 92%;
+    max-width: 1200px;
+    pointer-events: none;
+}
+
+/* Custom Alert Styling */
+.alert-custom {
+    pointer-events: auto;
+    /* Re-enables clicking on the alert and close button */
+    border: none;
+    border-radius: 14px;
+    padding: 18px 22px;
+    backdrop-filter: blur(12px);
+    animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.alert-success-custom {
+    background: linear-gradient(135deg, rgba(235, 253, 243, 0.98) 0%, rgba(209, 250, 229, 0.98) 100%);
+    border-left: 5px solid #10b981;
+}
+
+.alert-danger-custom {
+    background: linear-gradient(135deg, rgba(254, 242, 242, 0.98) 0%, rgba(254, 226, 226, 0.98) 100%);
+    border-left: 5px solid #ef4444;
+}
+
+.alert-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.alert-heading {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+
+.alert p.small {
+    font-size: 0.9rem;
+    color: #374151 !important;
+}
+
+/* Smooth Center Pop-In Animation */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

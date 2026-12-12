@@ -1,0 +1,333 @@
+<!-- =====================================
+     REVIEW FORM
+===================================== -->
+
+<% const isLoggedInUser=(typeof currUser !=="undefined" && currUser); const reviewerName=isLoggedInUser ?
+    (currUser.username || (currUser.email ? currUser.email.split("@")[0] : "StayNest Guest" )) : "StayNest Guest" ; %>
+
+    <div class="container">
+
+        <div class="sn-review-section mt-5">
+
+            <!-- HEADING -->
+
+            <div class="sn-review-heading">
+
+                <h3>Share Your Experience</h3>
+
+                <p>
+                    How was your stay? Let others know about your experience.
+                </p>
+
+            </div>
+
+            <% if (isLoggedInUser) { %>
+
+                <!-- REVIEW CARD -->
+
+                <div class="sn-review-card">
+
+                    <form action="/listings/<%= listing._id %>/reviews" method="POST"
+                        class="sn-review-form needs-validation" id="snReviewForm" novalidate>
+
+                        <!-- LEFT SECTION -->
+
+                        <div class="sn-pc-main">
+
+                            <p class="sn-pc-greeting">
+                                Dear future guests,
+                            </p>
+
+                            <label for="reviewComment" class="visually-hidden">
+                                Your Review
+                            </label>
+
+                            <textarea class="form-control sn-review-textarea" id="reviewComment" name="review[comment]"
+                                rows="6" minlength="3" maxlength="1000" placeholder="Write about your experience..."
+                                required></textarea>
+
+                            <div class="invalid-feedback">
+                                Please write a review (3 to 1000 characters).
+                            </div>
+
+
+                            <!-- CHARACTER COUNTER -->
+
+                            <div class="sn-review-hint-row">
+
+                                <small class="sn-review-hint">
+                                    Share your experience.
+                                </small>
+
+                                <span class="sn-review-counter" id="snReviewCounter">
+                                    0 / 1000
+                                </span>
+
+                            </div>
+
+
+                            <!-- FOOTER -->
+
+                            <div class="sn-pc-footer">
+
+                                <div class="sn-pc-signoff">
+
+                                    With love,<br>
+
+                                    <strong>
+                                        <%= reviewerName %>
+                                    </strong>
+
+                                </div>
+
+                                <button type="submit" class="sn-review-btn" id="snReviewBtn">
+
+                                    <i class="fa-solid fa-paper-plane me-2"></i>
+                                    Submit Review
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RIGHT SECTION -->
+
+                        <div class="sn-pc-side">
+
+                            <!-- POSTAGE STAMP -->
+
+                            <div class="sn-stamp-area" aria-hidden="true">
+
+                                <div class="sn-stamp" id="snStamp">
+
+                                    <div class="sn-stamp-num" id="snStampNum">
+                                        ?
+                                    </div>
+
+                                    <div class="sn-stamp-word" id="snStampWord">
+                                        Rate us
+                                    </div>
+
+                                </div>
+
+
+                                <!-- POSTMARK -->
+
+                                <div class="sn-postmark">
+
+                                    StayNest<br>
+
+                                    <span id="snPostDate"></span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- RATING -->
+
+                            <label class="form-label" id="ratingLabel">
+                                Your Rating
+                            </label>
+
+
+                            <div class="sn-rating-input" role="radiogroup" aria-labelledby="ratingLabel">
+
+                                <input type="radio" id="star5" name="review[rating]" value="5" required>
+
+                                <label for="star5" title="Excellent">★</label>
+
+
+                                <input type="radio" id="star4" name="review[rating]" value="4">
+
+                                <label for="star4" title="Very Good">★</label>
+
+
+                                <input type="radio" id="star3" name="review[rating]" value="3">
+
+                                <label for="star3" title="Good">★</label>
+
+
+                                <input type="radio" id="star2" name="review[rating]" value="2">
+
+                                <label for="star2" title="Average">★</label>
+
+
+                                <input type="radio" id="star1" name="review[rating]" value="1">
+
+                                <label for="star1" title="Poor">★</label>
+
+                            </div>
+
+
+                            <div>
+
+                                <small class="sn-review-hint">
+                                    Select your rating from 1 to 5 stars.
+                                </small>
+
+                            </div>
+
+
+                            <!-- ADDRESS -->
+
+                            <div class="sn-address">
+
+                                <span class="sn-address-line">
+
+                                    <small>To</small>
+                                    Future guests
+
+                                </span>
+
+
+                                <span class="sn-address-line">
+                                    <%= listing.title %>
+                                </span>
+
+
+                                <span class="sn-address-line">
+                                    <%= listing.location || "" %>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <% } else { %>
+
+                    <div class="sn-review-card p-4 text-center">
+                        <p class="mb-3">
+                            Please <strong>log in</strong> to write a review for this property.
+                        </p>
+                        <a href="/login" class="btn btn-danger">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                            Log in to Review
+                        </a>
+                    </div>
+
+                    <% } %>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+     REVIEW FORM JAVASCRIPT
+===================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const reviewForm = document.getElementById("snReviewForm");
+
+            const comment = document.getElementById("reviewComment");
+
+            const counter = document.getElementById("snReviewCounter");
+
+            const submitBtn = document.getElementById("snReviewBtn");
+
+            const stampNum = document.getElementById("snStampNum");
+
+            const stampWord = document.getElementById("snStampWord");
+
+            const postDate = document.getElementById("snPostDate");
+
+
+            // CHARACTER COUNTER
+
+            if (comment && counter) {
+
+                comment.addEventListener("input", function () {
+
+                    counter.textContent = `${comment.value.length} / 1000`;
+
+                });
+
+            }
+
+
+            // CURRENT DATE
+
+            if (postDate) {
+
+                postDate.textContent = new Date().toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                });
+
+            }
+
+
+            // STAR RATING
+
+            const ratingInputs = document.querySelectorAll(
+                'input[name="review[rating]"]'
+            );
+
+            ratingInputs.forEach(function (input) {
+
+                input.addEventListener("change", function () {
+
+                    const rating = Number(input.value);
+
+                    if (stampNum) {
+                        stampNum.textContent = rating;
+                    }
+
+                    if (stampWord) {
+
+                        const messages = {
+                            1: "Poor",
+                            2: "Average",
+                            3: "Good",
+                            4: "Very Good",
+                            5: "Excellent"
+                        };
+
+                        stampWord.textContent = messages[rating];
+
+                    }
+
+                });
+
+            });
+
+
+            // PREVENT DOUBLE SUBMISSION
+
+            if (reviewForm) {
+
+                reviewForm.addEventListener("submit", function () {
+
+                    if (!reviewForm.checkValidity()) {
+                        return;
+                    }
+
+                    if (submitBtn) {
+
+                        submitBtn.disabled = true;
+
+                        submitBtn.innerHTML =
+                            '<i class="fa-solid fa-spinner fa-spin me-2"></i> Submitting...';
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+    

@@ -1,0 +1,540 @@
+<% layout("/layouts/boilerplate") %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        .st {
+            --img: none;
+            --accent: #ff5a5f;
+            --accent-d: #e8434a;
+            font-family: "Poppins", system-ui, sans-serif;
+            color: #fff;
+        }
+
+        .st-page {
+            position: relative;
+            display: grid;
+            place-items: center;
+            padding: 1.25rem;
+            overflow: hidden;
+            isolation: isolate;
+            background: linear-gradient(135deg, #4a6f8c, #b98f84 60%, #5b7a92);
+        }
+
+        .st-page::before {
+            content: "";
+            position: absolute;
+            inset: -60px;
+            z-index: -1;
+            background: var(--img) center / cover no-repeat;
+            filter: blur(30px) brightness(0.9);
+        }
+
+        .st-stage {
+            position: relative;
+            width: 100%;
+            max-width: 980px;
+            min-height: 500px;
+            border-radius: 18px;
+            overflow: hidden;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1.5rem 1.25rem;
+            box-shadow: 0 24px 60px -24px rgba(10, 20, 40, 0.65);
+        }
+
+        @media (min-width: 900px) {
+            .st-stage {
+                grid-template-columns: 1fr 360px;
+                padding: 1.75rem 3rem;
+                gap: 2.5rem;
+            }
+        }
+
+        .st-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+        }
+
+        .st-bg svg,
+        .st-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .st-photo {
+            background: var(--img) center / cover no-repeat;
+        }
+
+        .st-shade {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, rgba(8, 24, 44, 0.55), rgba(8, 24, 44, 0.15) 60%, rgba(8, 24, 44, 0.3));
+        }
+
+        .st-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            text-decoration: none;
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .st-logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .st-logo b {
+            color: var(--accent);
+        }
+
+        .st-h1 {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+            margin: 1.4rem 0 0.7rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .st-tag {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0 0 0.4rem;
+            max-width: 24ch;
+            line-height: 1.35;
+        }
+
+        .st-sub {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 38ch;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .st-card {
+            width: 100%;
+            max-width: 360px;
+            justify-self: center;
+            padding: 1.4rem 1.4rem 1.2rem;
+            border-radius: 16px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            box-shadow: 0 20px 50px -22px rgba(5, 15, 35, 0.7);
+        }
+
+        @media (min-width: 900px) {
+            .st-card {
+                justify-self: end;
+            }
+        }
+
+        .st-card h2 {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 1.25rem;
+            margin: 0 0 1rem;
+        }
+
+        .st-alert {
+            padding: 0.55rem 0.8rem;
+            margin-bottom: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            background: rgba(255, 90, 95, 0.28);
+            border: 1px solid rgba(255, 160, 160, 0.6);
+        }
+
+        .st-field {
+            margin-bottom: 0.75rem;
+        }
+
+        .st-field label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .st-wrap {
+            position: relative;
+        }
+
+        .st-wrap>i.ic {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7d8596;
+            font-size: 0.85rem;
+            pointer-events: none;
+        }
+
+        .st-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 2.6rem 0 2.3rem;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            background: #fff;
+            color: #1b2233;
+            font-size: 0.88rem;
+            font-family: inherit;
+        }
+
+        .st-input::placeholder {
+            color: #9aa1b2;
+        }
+
+        .st-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.28);
+        }
+
+        .was-validated .st-input:invalid {
+            border-color: #ff6b6b;
+        }
+
+        .st-field .invalid-feedback {
+            color: #ffd0d0;
+            font-size: 0.74rem;
+            margin-top: 0.25rem;
+        }
+
+        .st-eye {
+            position: absolute;
+            right: 0.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #7d8596;
+        }
+
+        .st-eye:hover {
+            color: #1b2233;
+        }
+
+        .st-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin: 0 0 0.9rem;
+            font-size: 0.74rem;
+        }
+
+        .st-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .st-check input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .st-box {
+            flex: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            display: grid;
+            place-items: center;
+            font-size: 0.55rem;
+            color: #fff;
+        }
+
+        .st-box i {
+            display: none;
+        }
+
+        .st-check input:checked+.st-box {
+            background: var(--accent);
+        }
+
+        .st-check input:checked+.st-box i {
+            display: block;
+        }
+
+        .st-check input:focus-visible+.st-box {
+            outline: 3px solid rgba(255, 255, 255, 0.7);
+            outline-offset: 2px;
+        }
+
+        .st-link {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .st-row .st-link {
+            font-weight: 500;
+        }
+
+        .st-btn {
+            width: 100%;
+            height: 42px;
+            border: 0;
+            border-radius: 8px;
+            color: #fff;
+            font-family: "Oswald", sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            background: var(--accent);
+            box-shadow: 0 10px 22px -10px rgba(255, 90, 95, 0.95);
+        }
+
+        .st-btn:hover {
+            background: var(--accent-d);
+        }
+
+        .st-btn.load {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .st-or {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin: 0.8rem 0;
+            font-size: 0.74rem;
+        }
+
+        .st-or::before,
+        .st-or::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .st-google {
+            width: 100%;
+            height: 40px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .st-google:hover {
+            background: rgba(255, 255, 255, 0.26);
+            color: #fff;
+        }
+
+        .st-google svg {
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            padding: 2px;
+        }
+
+        .st-foot {
+            text-align: center;
+            margin: 0.9rem 0 0;
+            font-size: 0.78rem;
+        }
+
+        .st-btn:focus-visible,
+        .st-google:focus-visible,
+        .st-eye:focus-visible,
+        .st-link:focus-visible {
+            outline: 3px solid rgba(255, 255, 255, 0.75);
+            outline-offset: 2px;
+        }
+    </style>
+
+    <div class="st">
+        <div class="st-page">
+            <div class="st-stage">
+
+                <div class="st-bg" aria-hidden="true">
+                    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#1f4d78" />
+                                <stop offset="0.5" stop-color="#5d8fb3" />
+                                <stop offset="1" stop-color="#f0b79a" />
+                            </linearGradient>
+                            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#7fa3b8" />
+                                <stop offset="1" stop-color="#1c4260" />
+                            </linearGradient>
+                            <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#a77c5a" />
+                                <stop offset="1" stop-color="#4a3226" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="1200" height="430" fill="url(#sky)" />
+                        <rect y="430" width="1200" height="270" fill="url(#sea)" />
+                        <path d="M0 560 L0 700 H520 L470 640 Q420 560 340 540 Q250 520 170 560 Q80 520 0 560Z"
+                            fill="url(#rock)" />
+                        <path d="M260 700 L330 610 Q420 570 520 610 Q600 640 640 700Z" fill="#3a271d" opacity="0.9" />
+                        <path d="M980 700 L1040 640 Q1100 600 1200 620 V700Z" fill="#2c1e17" />
+                    </svg>
+                    <div class="st-photo"></div>
+                </div>
+                <div class="st-shade"></div>
+
+                <section>
+                    <a href="/" class="st-logo" aria-label="StayNest home">
+                        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="M6 30 32 8l26 22" stroke="#fff" stroke-width="5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M14 28v26h36V28L32 14Z" fill="#fff" />
+                            <rect x="26" y="30" width="5.5" height="5.5" rx="1.2" fill="#ff5a5f" />
+                            <rect x="33.5" y="30" width="5.5" height="5.5" rx="1.2" fill="#ff5a5f" />
+                            <rect x="26" y="37.5" width="5.5" height="5.5" rx="1.2" fill="#ff5a5f" />
+                            <rect x="33.5" y="37.5" width="5.5" height="5.5" rx="1.2" fill="#ff5a5f" />
+                            <path d="M10 28 32 9l22 19" stroke="#ff5a5f" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <span>Stay<b>Nest</b></span>
+                    </a>
+                    <h1 class="st-h1">Welcome<br />Back</h1>
+                    <p class="st-tag">Your next stay is waiting for you.</p>
+                    <p class="st-sub">Log in to view your saved homes, bookings and reviews.</p>
+                </section>
+
+                <section class="st-card">
+                    <h2>Log In</h2>
+
+                    <% if (typeof localError !=="undefined" && localError) { %>
+                        <div class="st-alert" role="alert">
+                            <%= localError %>
+                        </div>
+                        <% } %>
+
+                            <form action="/login" method="POST" class="needs-validation" id="loginForm" novalidate>
+                                <div class="st-field">
+                                    <label for="email">Email</label>
+                                    <div class="st-wrap">
+                                        <i class="fa-regular fa-envelope ic"></i>
+                                        <input type="email" class="st-input" id="email" name="email"
+                                            placeholder="Enter your email" autocomplete="email" required />
+                                    </div>
+                                    <div class="invalid-feedback">Enter a valid email address.</div>
+                                </div>
+
+                                <div class="st-field">
+                                    <label for="password">Password</label>
+                                    <div class="st-wrap">
+                                        <i class="fa-solid fa-lock ic"></i>
+                                        <input type="password" class="st-input" id="password" name="password"
+                                            placeholder="Enter your password" autocomplete="current-password"
+                                            required />
+                                        <button class="st-eye" type="button" id="togglePassword"
+                                            aria-label="Show password"><i class="fa-regular fa-eye"
+                                                id="toggleIcon"></i></button>
+                                    </div>
+                                    <div class="invalid-feedback">Enter your password.</div>
+                                </div>
+
+                                <div class="st-row">
+                                    <label class="st-check">
+                                        <input type="checkbox" name="remember" />
+                                        <span class="st-box"><i class="fa-solid fa-check"></i></span>
+                                        <span>Remember me</span>
+                                    </label>
+                                    <a href="/forgot-password" class="st-link">Forgot password?</a>
+                                </div>
+
+                                <button type="submit" class="st-btn" id="submitBtn">Log In</button>
+
+                                <div class="st-or">or</div>
+                                <a href="/auth/google" class="st-google">
+                                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                                        <path fill="#EA4335"
+                                            d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
+                                        <path fill="#4285F4"
+                                            d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z" />
+                                        <path fill="#FBBC05"
+                                            d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z" />
+                                        <path fill="#34A853"
+                                            d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2 1.4-4.7 2.3-8.6 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
+                                    </svg>
+                                    Log in with Google
+                                </a>
+
+                                <p class="st-foot">New to StayNest? <a href="/signup" class="st-link">Create an
+                                        account</a></p>
+                            </form>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            "use strict";
+            const $ = (id) => document.getElementById(id);
+            const form = $("loginForm"), pw = $("password"), btn = $("submitBtn");
+
+            $("togglePassword").addEventListener("click", function () {
+                const show = pw.type === "password";
+                pw.type = show ? "text" : "password";
+                $("toggleIcon").classList.toggle("fa-eye", !show);
+                $("toggleIcon").classList.toggle("fa-eye-slash", show);
+                this.setAttribute("aria-label", show ? "Hide password" : "Show password");
+            });
+
+            form.addEventListener("submit", (e) => {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const first = form.querySelector(":invalid");
+                    if (first) first.focus();
+                } else {
+                    btn.classList.add("load");
+                    btn.textContent = "Logging in…";
+                }
+                form.classList.add("was-validated");
+            });
+        })();
+    </script>

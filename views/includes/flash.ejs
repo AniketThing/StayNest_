@@ -1,0 +1,95 @@
+<% if ((success && success.length) || (error && error.length)) { %>
+    <div class="flash-container">
+
+        <!-- Success Flash Messages -->
+        <% if (success && success.length) { %>
+            <% success.forEach(message=> { %>
+                <div class="alert alert-custom alert-success-custom sn-flash-alert shadow-lg mb-3" role="alert">
+                    <div class="d-flex align-items-center">
+                        <div
+                            class="alert-icon-wrapper bg-success text-white rounded-circle me-3 d-flex align-items-center justify-content-center">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="alert-heading mb-0 fw-bold text-success">Success</h6>
+                            <p class="mb-0 text-muted small">
+                                <%= message %>
+                            </p>
+                        </div>
+                        <button type="button" class="btn-close shadow-none ms-2 sn-flash-close"
+                            aria-label="Close"></button>
+                    </div>
+                </div>
+                <% }); %>
+                    <% } %>
+
+                        <!-- Error Flash Messages -->
+                        <% if (error && error.length) { %>
+                            <% error.forEach(message=> { %>
+                                <div class="alert alert-custom alert-danger-custom sn-flash-alert shadow-lg mb-3"
+                                    role="alert">
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            class="alert-icon-wrapper bg-danger text-white rounded-circle me-3 d-flex align-items-center justify-content-center">
+                                            <i class="fa-solid fa-circle-exclamation"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="alert-heading mb-0 fw-bold text-danger">Action Failed</h6>
+                                            <p class="mb-0 text-muted small">
+                                                <%= message %>
+                                            </p>
+                                        </div>
+                                        <button type="button" class="btn-close shadow-none ms-2 sn-flash-close"
+                                            aria-label="Close"></button>
+                                    </div>
+                                </div>
+                                <% }); %>
+                                    <% } %>
+
+    </div>
+
+    <!-- ⚡ Inline Script directly inside flash.ejs (Guaranteed to run) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const flashContainer = document.querySelector(".flash-container");
+            const alerts = document.querySelectorAll(".sn-flash-alert");
+
+            if (!alerts.length) return;
+
+            alerts.forEach(alert => {
+                const closeButton = alert.querySelector(".sn-flash-close");
+                let timer;
+
+                const closeAlert = () => {
+                    if (alert.classList.contains("is-closing")) return;
+                    clearTimeout(timer);
+                    alert.classList.add("is-closing");
+
+                    setTimeout(() => {
+                        alert.remove();
+                        if (flashContainer && !flashContainer.querySelector(".sn-flash-alert")) {
+                            flashContainer.remove();
+                        }
+                    }, 200);
+                };
+
+                // Auto dismiss after 5 seconds
+                timer = setTimeout(closeAlert, 2000);
+
+                // Pause on hover
+                alert.addEventListener("mouseenter", () => clearTimeout(timer));
+                alert.addEventListener("mouseleave", () => {
+                    timer = setTimeout(closeAlert, 2000);
+                });
+
+                // Close button click
+                if (closeButton) {
+                    closeButton.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        closeAlert();
+                    });
+                }
+            });
+        });
+    </script>
+    <% } %>

@@ -1,0 +1,87 @@
+<!-- StayNest Error Page -->
+
+<% layout("/layouts/boilerplate") %>
+
+    <% const code=statusCode || 500; const isNotFound=Number(code)===404; const heading=isNotFound
+        ? "This room isn't available." : "Something went wrong on our side." ; const fallback=isNotFound
+        ? "The page you're looking for has moved or never existed."
+        : "We hit a problem while loading this page. Please try again in a moment." ; %>
+
+
+        <div class="container sn-error">
+
+            <main class="sn-stage">
+
+                <!-- Door Illustration -->
+
+                <div class="sn-door-wrap" aria-hidden="true">
+
+                    <div class="sn-door">
+
+                        <div class="sn-plate">
+                            <%= code %>
+                        </div>
+
+                        <div class="sn-peep"></div>
+
+                        <div class="sn-panel"></div>
+
+                        <div class="sn-knob"></div>
+
+                        <div class="sn-hanger">
+
+                            <div class="sn-hanger-string"></div>
+
+                            <div class="sn-hanger-sign">
+                                Room<br>unavailable
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Error Content -->
+
+                <div class="sn-copy">
+
+                    <p class="sn-status">
+                        Error <%= code %>
+                    </p>
+
+                    <h1 class="sn-title">
+                        <%= heading %>
+                    </h1>
+
+                    <p class="sn-message">
+                        <%= message || fallback %>
+                    </p>
+
+                    <!-- Buttons -->
+
+                    <div class="sn-actions">
+
+                        <a href="/" class="sn-btn sn-btn-primary">
+                            <i class="fa-solid fa-house"></i>
+                            Back to home
+                        </a>
+
+                        <a href="/listings" class="sn-btn sn-btn-ghost">
+                            <i class="fa-solid fa-compass"></i>
+                            Explore listings
+                        </a>
+
+                    </div>
+
+                    <!-- Brand -->
+
+                    <p class="sn-brand">
+                        <strong>StayNest</strong> — Find your perfect stay.
+                    </p>
+
+                </div>
+
+            </main>
+
+        </div>

@@ -1,0 +1,217 @@
+<% layout("/layouts/boilerplate") %>
+
+    <% const fallbackIndexImage="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" ; const
+        getSafeListingImage=(listing)=> {
+        const raw = (listing && listing.image && listing.image.url)
+        ? String(listing.image.url).trim()
+        : "";
+
+        if (!raw) return fallbackIndexImage;
+        if (raw.startsWith("/") || /^https?:\/\//i.test(raw)) return raw;
+        return `https://${raw}`;
+        };
+
+        const categories = [
+        { key: "all", label: "All", icon: "fa-layer-group" },
+        { key: "trending", label: "Trending", icon: "fa-fire" },
+        { key: "rooms", label: "Rooms", icon: "fa-bed" },
+        { key: "iconic-cities", label: "Iconic Cities", icon: "fa-mountain-city" },
+        { key: "mountains", label: "Mountains", icon: "fa-mountain" },
+        { key: "castles", label: "Castles", icon: "fa-fort-awesome" },
+        { key: "pools", label: "Amazing Pools", icon: "fa-person-swimming" },
+        { key: "camping", label: "Camping", icon: "fa-campground" },
+        { key: "farms", label: "Farms", icon: "fa-cow" },
+        { key: "arctic", label: "Arctic", icon: "fa-snowflake" },
+        { key: "beachfront", label: "Beachfront", icon: "fa-umbrella-beach" },
+        { key: "cabins", label: "Cabins", icon: "fa-house-chimney" }
+        ];
+
+        const inferCategory = (listing, idx) => {
+        const rawCat = listing && listing.category ? String(listing.category).trim().toLowerCase() : "";
+        if (rawCat) return rawCat;
+
+        const text = `${listing.title || ""} ${listing.description || ""} ${listing.location || ""}`.toLowerCase();
+        if (text.includes("beach") || text.includes("sea") || text.includes("ocean") || text.includes("goa")) return
+        "beachfront";
+        if (text.includes("mountain") || text.includes("hill") || text.includes("manali") || text.includes("shimla"))
+        return "mountains";
+        if (text.includes("cabin") || text.includes("cottage") || text.includes("wood")) return "cabins";
+        if (text.includes("pool") || text.includes("villa")) return "pools";
+        if (text.includes("camp") || text.includes("tent")) return "camping";
+        if (text.includes("farm")) return "farms";
+        if (text.includes("castle") || text.includes("palace") || text.includes("fort")) return "castles";
+        if (text.includes("city") || text.includes("mumbai") || text.includes("delhi") || text.includes("pune") ||
+        text.includes("bangalore")) return "iconic-cities";
+
+        const fallbackKeys = ["trending", "rooms", "iconic-cities", "mountains", "pools", "beachfront"];
+        return fallbackKeys[idx % fallbackKeys.length];
+        };
+        %>
+
+        <div class="container mt-4 mb-5">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                <div>
+                    <h2 class="fw-bold mb-1">Explore All Listings</h2>
+                    <p class="text-muted mb-0">Discover beautiful places around the world.</p>
+                </div>
+
+                <a href="/listings/new" class="btn btn-danger rounded-pill px-4">
+                    <i class="fa-solid fa-plus me-2"></i>Add Listing
+                </a>
+            </div>
+
+            <!-- AIRBNB FILTER BAR + TAX TOGGLE -->
+            <div class="sn-filter-wrapper mb-4">
+                <div class="sn-filters-scroll" id="snFiltersBar" role="tablist" aria-label="Property categories">
+                    <% categories.forEach((cat, i)=> { %>
+                        <button type="button" class="sn-filter-btn <%= i === 0 ? 'is-active' : '' %>"
+                            data-category="<%= cat.key %>" aria-pressed="<%= i === 0 ? 'true' : 'false' %>">
+                            <i class="fa-solid <%= cat.icon %>"></i>
+                            <span>
+                                <%= cat.label %>
+                            </span>
+                        </button>
+                        <% }) %>
+                </div>
+
+                <div class="sn-tax-toggle">
+                    <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                        <input class="form-check-input" type="checkbox" role="switch" id="snTaxSwitch">
+                        <label class="form-check-label small fw-semibold" for="snTaxSwitch">
+                            Display total before taxes
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LISTINGS GRID -->
+            <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-4" id="snListingsGrid">
+
+                <% allListings.forEach((listing, idx)=> { %>
+                    <% const cardImageUrl=getSafeListingImage(listing); const basePrice=Number(listing.price || 0);
+                        const withTaxPrice=Math.round(basePrice * 1.18); const listingCat=inferCategory(listing, idx);
+                        %>
+
+                        <div class="col sn-listing-col" data-category="<%= listingCat %>">
+                            <a href="/listings/<%= listing._id %>" class="listing-link">
+
+                                <div class="card stay-card">
+
+                                    <div class="stay-img-wrapper">
+                                        <img src="<%= cardImageUrl %>" class="card-img-top" alt="<%= listing.title %>">
+                                    </div>
+
+                                    <div class="card-body">
+
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <h5 class="card-title mb-2">
+                                                <%= listing.title %>
+                                            </h5>
+                                        </div>
+
+                                        <p class="stay-location">
+                                            <i class="fa-solid fa-location-dot me-1"></i>
+                                            <%= listing.location %>, <%= listing.country %>
+                                        </p>
+
+                                        <div class="stay-price">
+                                            <strong class="sn-price-amount" data-base-price="<%= basePrice %>"
+                                                data-tax-price="<%= withTaxPrice %>">₹<%=
+                                                    basePrice.toLocaleString("en-IN") %></strong>
+                                            <span> / night</span>
+                                            <span class="sn-tax-info d-none"> &nbsp;+18% GST</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </a>
+                        </div>
+
+                        <% }) %>
+
+            </div>
+
+            <!-- EMPTY STATE WHEN FILTER HAS NO MATCHES -->
+            <div class="sn-empty-filter d-none text-center py-5 my-4" id="snEmptyFilter">
+                <i class="fa-solid fa-compass fa-2x mb-3 text-danger"></i>
+                <h5 class="fw-bold mb-1">No stays found in this category</h5>
+                <p class="text-muted small mb-3">Try selecting another filter to explore more properties.</p>
+                <button type="button" class="btn btn-outline-danger rounded-pill px-4" id="snResetFilterBtn">
+                    Show all listings
+                </button>
+            </div>
+
+        </div>
+
+        <script>
+            (() => {
+                const filterButtons = Array.from(document.querySelectorAll("#snFiltersBar .sn-filter-btn"));
+                const listingCols = Array.from(document.querySelectorAll("#snListingsGrid .sn-listing-col"));
+                const emptyState = document.getElementById("snEmptyFilter");
+                const resetBtn = document.getElementById("snResetFilterBtn");
+                const taxSwitch = document.getElementById("snTaxSwitch");
+                const priceAmounts = Array.from(document.querySelectorAll(".sn-price-amount"));
+                const taxInfos = Array.from(document.querySelectorAll(".sn-tax-info"));
+
+                const applyCategoryFilter = (selectedCat) => {
+                    let visibleCount = 0;
+
+                    listingCols.forEach((col) => {
+                        const colCat = (col.dataset.category || "").toLowerCase();
+                        const matches = selectedCat === "all" || colCat === selectedCat;
+                        col.classList.toggle("d-none", !matches);
+                        if (matches) visibleCount++;
+                    });
+
+                    if (emptyState) {
+                        emptyState.classList.toggle("d-none", visibleCount > 0);
+                    }
+                };
+
+                const setActiveButton = (targetBtn) => {
+                    filterButtons.forEach((btn) => {
+                        const isSelected = btn === targetBtn;
+                        btn.classList.toggle("is-active", isSelected);
+                        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+                    });
+                };
+
+                filterButtons.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const cat = (btn.dataset.category || "all").toLowerCase();
+                        setActiveButton(btn);
+                        applyCategoryFilter(cat);
+                    });
+                });
+
+                if (resetBtn) {
+                    resetBtn.addEventListener("click", () => {
+                        const allBtn = filterButtons.find((b) => b.dataset.category === "all");
+                        if (allBtn) {
+                            setActiveButton(allBtn);
+                        }
+                        applyCategoryFilter("all");
+                    });
+                }
+
+                if (taxSwitch) {
+                    taxSwitch.addEventListener("change", () => {
+                        const showAfterTax = taxSwitch.checked;
+
+                        priceAmounts.forEach((el) => {
+                            const baseVal = Number(el.dataset.basePrice || 0);
+                            const taxVal = Number(el.dataset.taxPrice || baseVal);
+                            const valToShow = showAfterTax ? taxVal : baseVal;
+                            el.textContent = `₹${valToShow.toLocaleString("en-IN")}`;
+                        });
+
+                        taxInfos.forEach((infoEl) => {
+                            infoEl.classList.toggle("d-none", !showAfterTax);
+                        });
+                    });
+                }
+            })();
+        </script>

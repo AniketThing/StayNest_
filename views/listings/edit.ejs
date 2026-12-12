@@ -1,0 +1,131 @@
+<% layout("/layouts/boilerplate") %>
+    <% const rawEditImg=(listing.image && listing.image.url) ? String(listing.image.url).trim() : "" ; const
+        isLocalUpload=rawEditImg.startsWith("/uploads/"); const safePreviewImg=!rawEditImg
+        ? "https://images.unsplash.com/photo-1564013799919-ab600027ffc6" : (rawEditImg.startsWith("/") ||
+        /^https?:\/\//i.test(rawEditImg)) ? rawEditImg : `https://${rawEditImg}`; %>
+
+        <div class="container new-listing-container">
+
+            <div class="form-heading">
+                <span class="form-tag">StayNest Host</span>
+                <h2>Edit Your Listing</h2>
+                <p>Update your property details and keep your listing fresh.</p>
+            </div>
+
+            <div class="listing-form-card">
+
+                <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" class="needs-validation"
+                    novalidate enctype="multipart/form-data">
+
+                    <!-- Title -->
+                    <div class="mb-4">
+                        <label class="form-label">Listing Title</label>
+
+                        <input type="text" name="listing[title]" value="<%= listing.title %>"
+                            class="form-control custom-input" placeholder="Enter listing title" minlength="3"
+                            maxlength="100" required>
+
+                        <div class="invalid-feedback">
+                            Title must contain 3 to 100 characters.
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label class="form-label">Description</label>
+
+                        <textarea name="listing[description]" class="form-control custom-input" rows="5" minlength="10"
+                            maxlength="1000" required><%= listing.description %></textarea>
+
+                        <div class="invalid-feedback">
+                            Description must contain 10 to 1000 characters.
+                        </div>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="mb-4">
+                        <label class="form-label">Property Image URL</label>
+
+                        <input type="text" name="listing[image]" id="imageUrl"
+                            value="<%= isLocalUpload ? '' : rawEditImg %>" class="form-control custom-input"
+                            placeholder="https://example.com/image.jpg">
+
+                        <div class="invalid-feedback">
+                            Please enter a valid image URL.
+                        </div>
+
+                        <div class="image-preview-box mt-3" id="previewBox">
+                            <img src="<%= safePreviewImg %>" alt="Current Listing Image">
+                        </div>
+                    </div>
+
+                    <!-- Upload New Image -->
+                    <div class="mb-4">
+                        <label class="form-label">Upload New Image (Optional)</label>
+
+                        <input type="file" name="image" id="imageFile" class="form-control custom-input"
+                            accept="image/*">
+                    </div>
+
+                    <!-- Price -->
+                    <div class="mb-4">
+                        <label class="form-label">Price Per Night (₹)</label>
+
+                        <input type="number" name="listing[price]" value="<%= listing.price %>"
+                            class="form-control custom-input" placeholder="Enter price" min="1" max="1000000" step="1"
+                            required>
+
+                        <div class="invalid-feedback">
+                            Price must be between ₹1 and ₹10,00,000.
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Location -->
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">Location</label>
+
+                            <input type="text" name="listing[location]" value="<%= listing.location %>"
+                                class="form-control custom-input" placeholder="Enter location" minlength="2"
+                                maxlength="100" required>
+
+                            <div class="invalid-feedback">
+                                Location must contain 2 to 100 characters.
+                            </div>
+                        </div>
+
+                        <!-- Country -->
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">Country</label>
+
+                            <input type="text" name="listing[country]" value="<%= listing.country %>"
+                                class="form-control custom-input" placeholder="Enter country" minlength="2"
+                                maxlength="60" required>
+
+                            <div class="invalid-feedback">
+                                Country must contain 2 to 60 characters.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+
+                        <a href="/listings/<%= listing._id %>" class="btn btn-light cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-danger submit-btn">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>
+                            Update Listing
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <script src="/js/script.js"></script>
