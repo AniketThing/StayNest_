@@ -2,114 +2,146 @@
 
 # 🏡 StayNest
 
-### Find Your Perfect Stay
+### A full-stack property listing platform inspired by modern vacation rental marketplaces
 
-A full-stack property listing platform inspired by modern vacation rental marketplaces.
-Explore stays, create listings, upload photos, and share reviews, all in one place.
+Discover stays · Publish listings · Upload photos · Share reviews
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-StayNest-FF385C?style=for-the-badge&logo=render&logoColor=white)](https://staynest-igk0.onrender.com)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/AniketThing/StayNest_)
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![EJS](https://img.shields.io/badge/EJS-B4CA65?style=flat-square&logo=ejs&logoColor=black)
-![Bootstrap](https://img.shields.io/badge/Bootstrap%205-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
-![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white)
-![Mapbox](https://img.shields.io/badge/Mapbox-000000?style=flat-square&logo=mapbox&logoColor=white)
-![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?style=flat-square&logo=render&logoColor=black)
+[**🌐 Live Demo**](https://staynest-igk0.onrender.com/) &nbsp;•&nbsp; [**💻 Source Code**](https://github.com/AniketThing/StayNest_) &nbsp;•&nbsp; [**👨‍💻 GitHub**](https://github.com/AniketThing) &nbsp;•&nbsp; [**🔗 LinkedIn**](https://www.linkedin.com/in/aniket-kale-841b97285/)
 
 </div>
 
 ---
 
-## 📖 Table of Contents
+## 📑 Table of Contents
 
 - [Overview](#-overview)
-- [Screenshots](#-screenshots)
-- [Key Features](#-key-features)
-- [Tech Stack](#️-tech-stack)
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [Tech Stack](#tech-stack)
 - [Project Structure](#-project-structure)
+- [API Routes](#-api-routes)
 - [Getting Started](#-getting-started)
-- [Environment Variables](#-environment-variables)
-- [Deployment](#-deployment)
-- [Roadmap](#-roadmap)
+- [Deployment](#deployment)
+- [Security Practices](#-security-practices)
+- [Key Learnings](#-key-learnings)
+- [Roadmap](#roadmap)
 - [Contributing](#-contributing)
-- [Author](#-author)
+- [Contact](#-contact)
 
 ---
 
 ## 🌟 Overview
 
-**StayNest** lets travelers discover places to stay and lets hosts list their own properties. It follows the **MVC pattern** with server-side rendering (EJS), secure session-based authentication, cloud image storage, and interactive maps.
+**StayNest** connects travelers with unique places to stay and gives hosts a simple way to publish and manage their properties. It is built on the **MVC pattern** with server-side rendering, and combines session-based authentication, cloud image storage, interactive maps, and a responsive interface.
 
-> 🔗 **Try it live:** [staynest-igk0.onrender.com](https://staynest-igk0.onrender.com)
->
-> ⏳ *Hosted on Render's free tier, so the first load may take a few seconds while the server wakes up.*
+| 🔐 Secure | ☁️ Cloud-Ready | 🗺️ Location-Aware | 📱 Responsive |
+| :--- | :--- | :--- | :--- |
+| Passport.js authentication with MongoDB-backed sessions | Cloudinary image storage and MongoDB Atlas | Interactive maps for every listing | Bootstrap 5 responsive UI |
+
+> [!NOTE]
+> The live demo runs on Render's free tier, so the first request may take a few seconds while the server wakes up.
+
+### 🎯 Project Highlights
+
+- Complete **CRUD** workflow with **owner-based authorization**
+- **Session-based authentication** persisted in MongoDB
+- **Cloud image uploads** with Multer and Cloudinary
+- **Geolocation and maps** powered by Mapbox
+- **Search and category filters** for quick discovery
+- **Centralized error handling** with custom utilities
+- **Deployed** on Render with continuous deployment from GitHub
+
+---
+
+## ✨ Features
+
+| | Feature | Description |
+| :-: | :--- | :--- |
+| 🔐 | **Authentication** | Signup, login, and logout powered by Passport.js Local Strategy |
+| 🍪 | **Session Management** | Persistent sessions via Express Session and MongoDB Store |
+| 🏠 | **Listings (CRUD)** | Create, view, update, and delete property listings |
+| 🛡️ | **Authorization** | Only a listing's owner can edit or delete their properties |
+| 🔎 | **Search** | Find stays by title, location, or country |
+| 🏷️ | **Category Filters** | Browse listings by property category |
+| ⭐ | **Reviews & Ratings** | Authenticated users can post and delete reviews with star ratings |
+| 🖼️ | **Image Uploads** | Property photos stored on Cloudinary through Multer |
+| 🗺️ | **Interactive Maps** | Property locations displayed with Mapbox |
+| 💬 | **Flash Messages** | Success and error feedback using Connect Flash |
+| 🚨 | **Error Handling** | Centralized handling with custom `ExpressError` and `wrapAsync` utilities |
+| 📱 | **Responsive Design** | Bootstrap 5, EJS, and custom CSS |
 
 ---
 
-## 📸 Screenshots
+## 🧱 Architecture
 
-<!-- Replace the paths below with your own screenshots (e.g. /public/screenshots/home.png) -->
+### Request Flow
 
-| Home Page | Listing Details |
-|:---:|:---:|
-| ![Home](./public/screenshots/home.png) | ![Listing](./public/screenshots/listing.png) |
+```mermaid
+flowchart LR
+    A[Browser] -->|HTTP Request| B[Express Server - App.js]
+    B --> C{Middleware}
+    C -->|Session + Passport| D[Auth Check]
+    C -->|Multer| E[Image Upload]
+    D --> F[Routes - listing, review, user]
+    E --> G[(Cloudinary)]
+    F --> H[Mongoose Models]
+    H --> I[(MongoDB Atlas)]
+    F --> J[EJS Views]
+    J -->|Rendered HTML| A
+```
 
-| Search & Filters | Reviews & Map |
-|:---:|:---:|
-| ![Search](./public/screenshots/search.png) | ![Reviews](./public/screenshots/reviews.png) |
+### Data Model
+
+```mermaid
+erDiagram
+    USER ||--o{ LISTING : owns
+    USER ||--o{ REVIEW : writes
+    LISTING ||--o{ REVIEW : receives
+
+    USER {
+        string username
+        string email
+    }
+    LISTING {
+        string title
+        string description
+        object image
+        number price
+        string location
+        string country
+        string category
+    }
+    REVIEW {
+        string comment
+        number rating
+        date createdAt
+    }
+```
 
 ---
 
-## ✨ Key Features
-
-### 🔐 Authentication & Security
-- Secure **Signup, Login and Logout** with Passport.js (Local Strategy)
-- Persistent sessions via **Express Session** backed by **MongoDB Store**
-- **Authorization:** only listing owners can edit or delete their listings
-
-### 🏠 Property Listings
-- Full **CRUD** for listings (Create, Read, Update, Delete)
-- **Cloud image uploads** using Multer and Cloudinary
-- **Interactive maps** showing each property's location
-
-### 🔎 Discovery
-- **Search** by title, location, or country
-- **Category filters** for quick browsing
-
-### ⭐ Reviews & Ratings
-- Authenticated users can **post and delete reviews** with star ratings
-
-### 🧰 Developer Experience & UX
-- **Flash notifications** for success and error feedback
-- **Centralized error handling** with custom `ExpressError` and `wrapAsync` utilities
-- **Responsive UI** built with Bootstrap 5, EJS, and custom CSS
-
----
+<a id="tech-stack"></a>
 
 ## 🛠️ Tech Stack
 
 | Category | Technologies |
-|:---|:---|
-| **Backend** | Node.js, Express.js |
-| **Frontend** | EJS, HTML5, CSS3, JavaScript |
-| **UI Framework** | Bootstrap 5, Font Awesome |
-| **Database** | MongoDB Atlas, Mongoose |
-| **Authentication** | Passport.js, Passport Local |
-| **Sessions** | Express Session, Connect Mongo |
-| **Image Storage** | Cloudinary, Multer |
-| **Templating** | EJS, EJS-Mate |
-| **Maps** | Mapbox |
-| **Deployment** | Render |
-| **Version Control** | Git, GitHub |
+| :--- | :--- |
+| **Backend** | Node.js · Express.js |
+| **Frontend** | EJS · EJS-Mate · HTML5 · CSS3 · JavaScript |
+| **UI** | Bootstrap 5 · Font Awesome |
+| **Database** | MongoDB Atlas · Mongoose |
+| **Auth & Sessions** | Passport.js · Passport Local · Express Session · Connect Mongo |
+| **Media & Maps** | Cloudinary · Multer · Mapbox |
+| **DevOps** | Render · Git · GitHub |
 
 ---
 
 ## 📁 Project Structure
+
+<details>
+<summary><b>Click to expand</b></summary>
 
 ```text
 StayNest/
@@ -145,55 +177,75 @@ StayNest/
 └── package.json
 ```
 
+</details>
+
+---
+
+## 🔀 API Routes
+
+<details>
+<summary><b>Click to expand</b></summary>
+
+### Listings
+
+| Method | Route | Description | Auth |
+| :-: | :--- | :--- | :-: |
+| `GET` | `/listings` | View all listings (supports search and category filter) | ❌ |
+| `GET` | `/listings/new` | Show new listing form | ✅ |
+| `POST` | `/listings` | Create a listing | ✅ |
+| `GET` | `/listings/:id` | View a single listing | ❌ |
+| `GET` | `/listings/:id/edit` | Show edit form | ✅ Owner |
+| `PUT` | `/listings/:id` | Update a listing | ✅ Owner |
+| `DELETE` | `/listings/:id` | Delete a listing | ✅ Owner |
+
+### Reviews
+
+| Method | Route | Description | Auth |
+| :-: | :--- | :--- | :-: |
+| `POST` | `/listings/:id/reviews` | Add a review | ✅ |
+| `DELETE` | `/listings/:id/reviews/:reviewId` | Delete a review | ✅ Author |
+
+### Users
+
+| Method | Route | Description |
+| :-: | :--- | :--- |
+| `GET` / `POST` | `/signup` | Register a new user |
+| `GET` / `POST` | `/login` | Log in |
+| `GET` | `/logout` | Log out |
+
+> Routes above follow the standard RESTful layout. Adjust them if your paths differ.
+
+</details>
+
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or later recommended)
-- A [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
-- A [Cloudinary](https://cloudinary.com/) account
-- A [Mapbox](https://www.mapbox.com/) public access token
+| Requirement | Purpose |
+| :--- | :--- |
+| [Node.js](https://nodejs.org/) v18+ | Runtime |
+| [MongoDB Atlas](https://www.mongodb.com/atlas) cluster | Database |
+| [Cloudinary](https://cloudinary.com/) account | Image storage |
+| [Mapbox](https://www.mapbox.com/) public token | Maps |
 
 ### Installation
 
-**1. Clone the repository**
-
 ```bash
+# 1. Clone the repository
 git clone https://github.com/AniketThing/StayNest_.git
+
+# 2. Move into the project directory
 cd StayNest_
-```
 
-**2. Install dependencies**
-
-```bash
+# 3. Install dependencies
 npm install
 ```
 
-**3. Configure environment variables**
+### Configuration
 
-Create a `.env` file in the project root (see the table below).
-
-**4. (Optional) Seed the database**
-
-```bash
-node init/index.js
-```
-
-**5. Start the application**
-
-```bash
-npm start
-```
-
-Open your browser at **http://localhost:3000** 🎉
-
----
-
-## 🔑 Environment Variables
-
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root:
 
 ```env
 ATLASDB_URL=your_mongodb_atlas_connection_string
@@ -205,8 +257,11 @@ CLOUD_API_KEY=your_cloudinary_api_key
 CLOUD_API_SECRET=your_cloudinary_api_secret
 ```
 
+<details>
+<summary><b>Environment variable reference</b></summary>
+
 | Variable | Description |
-|:---|:---|
+| :--- | :--- |
 | `ATLASDB_URL` | MongoDB Atlas connection string |
 | `SECRET` | Secret used to sign session cookies |
 | `MAP_TOKEN` | Mapbox public access token |
@@ -214,25 +269,75 @@ CLOUD_API_SECRET=your_cloudinary_api_secret
 | `CLOUD_API_KEY` | Cloudinary API key |
 | `CLOUD_API_SECRET` | Cloudinary API secret |
 
-> ⚠️ **Never commit your `.env` file** or expose private credentials. Make sure it is listed in `.gitignore`.
+</details>
+
+> [!CAUTION]
+> Never commit your `.env` file or expose private API credentials. Confirm it is listed in `.gitignore`.
+
+### Run the App
+
+```bash
+# Optional: seed the database with sample listings
+node init/index.js
+
+# Start the server
+npm start
+```
+
+Then open **http://localhost:3000** in your browser. 🎉
 
 ---
+
+<a id="deployment"></a>
 
 ## ☁️ Deployment
 
-StayNest is deployed on **Render** and connected to GitHub for continuous deployment. Every push to the main branch triggers a new build.
+StayNest is deployed on [**Render**](https://render.com/) and linked to GitHub, so every push to the main branch triggers a fresh build.
 
-To deploy your own copy:
+<details>
+<summary><b>Deploy your own copy</b></summary>
 
-1. Push the project to GitHub.
-2. Create a new **Web Service** on [Render](https://render.com/) and connect the repository.
-3. Set the build command to `npm install` and the start command to `npm start`.
-4. Add all environment variables from the table above in Render's dashboard.
+1. Push the project to your GitHub account.
+2. On Render, create a new **Web Service** and connect the repository.
+3. Set **Build Command** to `npm install` and **Start Command** to `npm start`.
+4. Add every environment variable from the Configuration section in Render's **Environment** tab.
+5. Deploy and visit the generated URL.
+
+</details>
 
 ---
 
+## 🔒 Security Practices
+
+- Passwords are **salted and hashed** by Passport-Local-Mongoose, never stored in plain text
+- Sessions are **stored server-side** in MongoDB and signed with a secret
+- **Authorization middleware** restricts edit and delete actions to the resource owner
+- Secrets and API keys are kept in **environment variables**
+- Centralized error handling prevents leaking raw stack traces to users
+
+---
+
+## 📚 Key Learnings
+
+- Structuring a Node.js app with the **MVC pattern**
+- Implementing **authentication vs. authorization** correctly
+- Handling **file uploads** and cloud storage in production
+- Integrating **third-party APIs** (Mapbox, Cloudinary)
+- Writing **reusable middleware** and error-handling utilities
+- Deploying and maintaining an app with **CI-style auto-deploys** on Render
+
+---
+
+<a id="roadmap"></a>
+
 ## 🗺️ Roadmap
 
+- [x] User authentication and sessions
+- [x] Listing CRUD with owner authorization
+- [x] Reviews and ratings
+- [x] Cloud image uploads
+- [x] Search and category filters
+- [x] Interactive maps
 - [ ] Booking and availability calendar
 - [ ] Wishlist / favorites
 - [ ] Price and rating filters
@@ -244,29 +349,38 @@ To deploy your own copy:
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome!
+Contributions, issues, and feature requests are welcome. Feel free to check the [issues page](https://github.com/AniketThing/StayNest_/issues).
 
-1. Fork the project
-2. Create your feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m "Add amazing feature"`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+```bash
+# 1. Fork the repository, then create a branch
+git checkout -b feature/your-feature-name
+
+# 2. Commit your changes
+git commit -m "Add your feature"
+
+# 3. Push to your branch
+git push origin feature/your-feature-name
+```
+
+Then open a **Pull Request** describing your changes.
 
 ---
 
-## 👨‍💻 Author
+## 📬 Contact
+
+<div align="center">
 
 **Aniket Kale**
+*Full-Stack Developer*
 
 [![GitHub](https://img.shields.io/badge/GitHub-AniketThing-181717?style=for-the-badge&logo=github)](https://github.com/AniketThing)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Aniket%20Kale-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/aniket-kale-841b97285/)
 
----
+🌐 **Live Project:** [staynest-igk0.onrender.com](https://staynest-igk0.onrender.com/)
+💻 **Repository:** [github.com/AniketThing/StayNest_](https://github.com/AniketThing/StayNest_)
 
-<div align="center">
+<br/>
 
-⭐ **If you find this project useful, please consider giving it a star!** ⭐
-
-**StayNest – Find Your Perfect Stay! 🏡**
+⭐ **If you find StayNest useful, please consider giving it a star.** ⭐
 
 </div>
